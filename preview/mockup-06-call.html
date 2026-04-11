@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Active Call</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<link rel="stylesheet" href="mockup-layout.css">
+<link rel="stylesheet" href="mockup-components.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .call-layout { display: grid; grid-template-columns: 340px 1fr 300px; min-height: calc(100vh - 44px); }
+
+  /* Client info (left) */
+  .call-client { background: var(--crm-bg-secondary); border-right: 1px solid var(--border); overflow-y: auto; }
+  .call-client-header { padding: 24px 20px; border-bottom: 1px solid var(--border); text-align: center; }
+  .call-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--text-secondary); margin: 0 auto 12px; position: relative; }
+  .call-avatar-ring { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--green); animation: ringPulse 2s infinite; }
+  @keyframes ringPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.05); } }
+  .call-client-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+  .call-client-phone { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .call-status-live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--green); }
+  .call-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: livePulse 1.5s infinite; }
+  @keyframes livePulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+  .call-timer { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--text-primary); margin-top: 8px; letter-spacing: 2px; }
+
+  .call-info-section { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .call-info-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 10px; }
+  .call-info-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; }
+  .call-info-label { color: var(--text-muted); }
+  .call-info-value { color: var(--text-secondary); font-weight: 500; }
+
+  .call-notes-area { padding: 16px 20px; }
+  .call-notes-textarea { width: 100%; height: 80px; padding: 10px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); font-family: var(--font-body); font-size: 12px; resize: none; outline: none; margin-top: 8px; }
+  .call-notes-textarea:focus { border-color: var(--border-light); }
+
+  /* Softphone center */
+  .call-center { background: var(--crm-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+
+  .softphone { width: 320px; }
+  .softphone-display { background: var(--crm-bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 24px; text-align: center; margin-bottom: 20px; }
+  .softphone-calling { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green); font-weight: 700; margin-bottom: 16px; }
+  .softphone-name { font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .softphone-number { font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+  .softphone-timer { font-family: var(--font-mono); font-size: 36px; font-weight: 700; color: var(--text-primary); letter-spacing: 3px; }
+
+  /* Call controls */
+  .call-controls { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; }
+  .call-ctrl { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border); background: var(--crm-bg-card); color: var(--text-secondary); transition: all 0.15s; }
+  .call-ctrl:hover { border-color: var(--border-light); color: var(--text-primary); }
+  .call-ctrl.active { background: rgba(0,200,83,0.1); border-color: rgba(0,200,83,0.3); color: var(--green); }
+  .call-ctrl i { width: 20px; height: 20px; }
+  .call-ctrl-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); text-align: center; margin-top: 4px; }
+  .call-ctrl-wrap { display: flex; flex-direction: column; align-items: center; }
+
+  .call-hangup { width: 64px; height: 64px; border-radius: 50%; background: var(--red); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s; }
+  .call-hangup:hover { background: #D32F2F; }
+  .call-hangup i { width: 24px; height: 24px; color: #fff; }
+
+  /* Monitoring bar */
+  .call-monitor-bar { position: absolute; top: 16px; right: 16px; display: flex; gap: 6px; }
+  .monitor-badge { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 10px; border-radius: 2px; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+  .monitor-listen { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(33,150,243,0.2); }
+  .monitor-whisper { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .monitor-barge { background: var(--red-dim); color: var(--red); border: 1px solid rgba(229,57,53,0.2); }
+  .monitor-badge i { width: 11px; height: 11px; }
+
+  /* Post-call form (right) */
+  .call-postcall { background: var(--crm-bg-secondary); border-left: 1px solid var(--border); overflow-y: auto; }
+  .call-postcall-header { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+  .call-postcall-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+  .call-postcall-body { padding: 16px 20px; }
+
+  .outcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+  .outcome-btn { padding: 8px; text-align: center; font-size: 11px; font-weight: 600; border: 1px solid var(--border); border-radius: var(--radius); background: var(--crm-bg-card); color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
+  .outcome-btn:hover { border-color: var(--border-light); color: var(--text-secondary); }
+  .outcome-btn.selected { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+  .postcall-field { margin-bottom: 14px; }
+  .postcall-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 6px; }
+
+  .postcall-textarea { width: 100%; height: 100px; padding: 10px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); font-family: var(--font-body); font-size: 12px; resize: none; outline: none; }
+  .postcall-textarea:focus { border-color: var(--border-light); }
+
+  .postcall-save { width: 100%; padding: 10px; background: var(--green); border: none; border-radius: var(--radius); color: #0A1F0A; font-family: var(--font-body); font-size: 12px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Quick actions */
+  .quick-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .quick-action-btn { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 500; cursor: pointer; font-family: var(--font-body); transition: all 0.15s; }
+  .quick-action-btn:hover { color: var(--text-secondary); border-color: var(--border-light); }
+  .quick-action-btn i { width: 14px; height: 14px; }
+</style>
+</head>
+<body class="theme-crm">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-text">PBO Invest</div>
+      <div class="logo-sub logo-sub-crm">CRM</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item"><i data-lucide="layout-grid"></i> Dashboard</div>
+      <div class="nav-section-label">Clients</div>
+      <div class="nav-item active"><i data-lucide="users"></i> Clients <span class="nav-badge">4,218</span></div>
+      <div class="nav-item"><i data-lucide="activity"></i> Trades</div>
+      <div class="nav-item"><i data-lucide="circle-dollar-sign"></i> Transactions <span class="nav-badge-red">8</span></div>
+      <div class="nav-section-label">Communication</div>
+      <div class="nav-item"><i data-lucide="message-square"></i> Messages <span class="nav-badge">12</span></div>
+      <div class="nav-item"><i data-lucide="mail"></i> Email Templates</div>
+      <div class="nav-item"><i data-lucide="calendar-check"></i> Tasks <span class="nav-badge-red">5</span></div>
+      <div class="nav-section-label">Management</div>
+      <div class="nav-item"><i data-lucide="users-round"></i> Teams</div>
+      <div class="nav-item"><i data-lucide="user-cog"></i> Agents</div>
+      <div class="nav-item"><i data-lucide="file-check"></i> KYC Review <span class="nav-badge-red">3</span></div>
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item"><i data-lucide="bar-chart-3"></i> Analytics</div>
+      <div class="nav-item"><i data-lucide="shield"></i> Audit Log</div>
+      <div class="nav-item"><i data-lucide="settings"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">DL</div>
+        <div>
+          <div class="sidebar-user-name">Daniel Larsson</div>
+          <div class="sidebar-user-sub">Finance Manager</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="breadcrumb-bar">
+      <span class="breadcrumb-link">Clients</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-link">Isabelle Laurent</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current" style="color: var(--green);">Active Call</span>
+    </div>
+
+    <div class="call-layout">
+      <!-- Left: Client context -->
+      <div class="call-client">
+        <div class="call-client-header">
+          <div class="call-avatar">
+            IL
+            <div class="call-avatar-ring"></div>
+          </div>
+          <div class="call-client-name">Isabelle Laurent</div>
+          <div class="call-client-phone">+33 6 42 18 73 91</div>
+          <div class="call-status-live"><span class="call-status-dot"></span> In Call</div>
+          <div class="call-timer">04:32</div>
+        </div>
+
+        <div class="call-info-section">
+          <div class="call-info-title">Client Details</div>
+          <div class="call-info-row"><span class="call-info-label">Country</span><span class="call-info-value">France</span></div>
+          <div class="call-info-row"><span class="call-info-label">Timezone</span><span class="call-info-value" style="font-family:var(--font-mono);">CET (UTC+1)</span></div>
+          <div class="call-info-row"><span class="call-info-label">Lead Status</span><span class="call-info-value" style="color:var(--gold);">Interested</span></div>
+          <div class="call-info-row"><span class="call-info-label">Account Tier</span><span class="call-info-value">Standard</span></div>
+          <div class="call-info-row"><span class="call-info-label">Balance</span><span class="call-info-value" style="font-family:var(--font-mono);">$4,200.00</span></div>
+          <div class="call-info-row"><span class="call-info-label">Last Deposit</span><span class="call-info-value" style="font-family:var(--font-mono);">$1,000 (2 days ago)</span></div>
+          <div class="call-info-row"><span class="call-info-label">Previous Calls</span><span class="call-info-value" style="font-family:var(--font-mono);">2</span></div>
+        </div>
+
+        <div class="call-info-section">
+          <div class="call-info-title">Last Note</div>
+          <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6;">Client mentioned interest in Pro Invest tier. Wants to understand crypto deposit process. Comfortable with English but prefers French communication.</div>
+          <div style="font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono);">Daniel Larsson, 2 Mar 14:20</div>
+        </div>
+
+        <div class="call-notes-area">
+          <div class="call-info-title">Live Notes</div>
+          <textarea class="call-notes-textarea" placeholder="Type notes during the call..."></textarea>
+        </div>
+      </div>
+
+      <!-- Center: Softphone -->
+      <div class="call-center">
+        <div class="call-monitor-bar">
+          <div class="monitor-badge monitor-listen"><i data-lucide="ear"></i> Listen</div>
+          <div class="monitor-badge monitor-whisper"><i data-lucide="message-circle"></i> Whisper</div>
+          <div class="monitor-badge monitor-barge"><i data-lucide="users"></i> Barge</div>
+        </div>
+
+        <div class="softphone">
+          <div class="softphone-display">
+            <div class="softphone-calling">Active Call</div>
+            <div class="softphone-name">Isabelle Laurent</div>
+            <div class="softphone-number">+33 6 42 18 73 91</div>
+            <div class="softphone-timer">04:32</div>
+          </div>
+
+          <div class="call-controls">
+            <div class="call-ctrl-wrap">
+              <div class="call-ctrl"><i data-lucide="mic-off"></i></div>
+              <span class="call-ctrl-label">Mute</span>
+            </div>
+            <div class="call-ctrl-wrap">
+              <div class="call-ctrl active"><i data-lucide="pause"></i></div>
+              <span class="call-ctrl-label">Hold</span>
+            </div>
+            <div class="call-ctrl-wrap">
+              <div class="call-ctrl"><i data-lucide="phone-forwarded"></i></div>
+              <span class="call-ctrl-label">Transfer</span>
+            </div>
+            <div class="call-ctrl-wrap">
+              <div class="call-ctrl"><i data-lucide="grid-3x3"></i></div>
+              <span class="call-ctrl-label">Keypad</span>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: center;">
+            <button class="call-hangup"><i data-lucide="phone-off"></i></button>
+          </div>
+
+          <div style="text-align: center; margin-top: 16px;">
+            <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--text-muted);">
+              <i data-lucide="circle" style="width:8px;height:8px;color:var(--red);fill:var(--red);"></i>
+              Recording
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Post-call form -->
+      <div class="call-postcall">
+        <div class="call-postcall-header">
+          <div class="call-postcall-title">Post-Call Form</div>
+        </div>
+        <div class="call-postcall-body">
+          <div class="postcall-field">
+            <div class="postcall-label">Call Outcome</div>
+            <div class="outcome-grid">
+              <div class="outcome-btn selected">Interested</div>
+              <div class="outcome-btn">Not Interested</div>
+              <div class="outcome-btn">No Answer</div>
+              <div class="outcome-btn">Callback</div>
+              <div class="outcome-btn">Wrong Number</div>
+              <div class="outcome-btn">Voicemail</div>
+            </div>
+          </div>
+
+          <div class="postcall-field">
+            <div class="postcall-label">Call Notes</div>
+            <textarea class="postcall-textarea" placeholder="Summarize the call...">Client confirmed interest in upgrading to Pro Invest. Will deposit $50K via BTC next week. Requested account manager walkthrough of crypto deposit flow.</textarea>
+          </div>
+
+          <div class="postcall-field">
+            <div class="postcall-label">Schedule Follow-up</div>
+            <input type="text" class="order-input" value="Fri, 7 Mar 2026 at 10:00 CET" readonly style="font-size: 12px; font-family: var(--font-mono);">
+          </div>
+
+          <button class="postcall-save">Save &amp; Log to Timeline</button>
+
+          <div class="quick-actions">
+            <button class="quick-action-btn"><i data-lucide="mail"></i> Send Follow-up Email</button>
+            <button class="quick-action-btn"><i data-lucide="calendar-plus"></i> Create Task</button>
+            <button class="quick-action-btn"><i data-lucide="file-text"></i> Add Detailed Note</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

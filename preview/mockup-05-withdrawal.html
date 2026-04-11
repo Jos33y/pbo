@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Withdrawal Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<link rel="stylesheet" href="mockup-layout.css">
+<link rel="stylesheet" href="mockup-components.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .wd-layout { display: grid; grid-template-columns: 380px 1fr; min-height: calc(100vh - 44px); }
+
+  /* Queue list */
+  .wd-queue { background: var(--crm-bg-secondary); border-right: 1px solid var(--border); overflow-y: auto; }
+  .wd-queue-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .wd-queue-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+  .wd-queue-count { font-family: var(--font-mono); font-size: 11px; font-weight: 700; background: var(--red-dim); color: var(--red); padding: 2px 7px; border-radius: 2px; }
+
+  .wd-item { padding: 14px 20px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; }
+  .wd-item:hover { background: var(--crm-bg-hover); }
+  .wd-item.active { background: var(--crm-bg-hover); border-left: 2px solid var(--gold); }
+  .wd-item-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .wd-item-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .wd-item-amount { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-primary); }
+  .wd-item-mid { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+  .wd-item-method { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+  .wd-item-time { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-left: auto; }
+
+  /* Risk badge */
+  .risk-badge { font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px; }
+  .risk-low { background: var(--green-dim); color: var(--green); }
+  .risk-mid { background: var(--gold-dim); color: var(--gold); }
+  .risk-high { background: var(--red-dim); color: var(--red); }
+
+  /* Review panel */
+  .wd-review { background: var(--crm-bg); padding: 28px 32px; overflow-y: auto; }
+  .wd-review-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+  .wd-review-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .wd-review-sub { font-size: 12px; color: var(--text-muted); }
+
+  .risk-score-big { display: flex; align-items: center; gap: 12px; }
+  .risk-score-circle { width: 64px; height: 64px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .risk-score-circle.high { background: var(--red-dim); border: 2px solid rgba(229,57,53,0.3); }
+  .risk-score-circle.mid { background: var(--gold-dim); border: 2px solid rgba(201,168,76,0.3); }
+  .risk-score-circle.low { background: var(--green-dim); border: 2px solid rgba(0,200,83,0.3); }
+  .risk-score-number { font-family: var(--font-mono); font-size: 22px; font-weight: 700; }
+  .risk-score-circle.high .risk-score-number { color: var(--red); }
+  .risk-score-circle.mid .risk-score-number { color: var(--gold); }
+  .risk-score-label { font-size: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; color: var(--text-muted); }
+
+  .wd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  .wd-card { background: var(--crm-bg-card); border: 1px solid var(--border); border-radius: var(--radius); }
+  .wd-card-header { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+  .wd-card-body { padding: 16px; }
+
+  .wd-detail-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; }
+  .wd-detail-label { color: var(--text-muted); }
+  .wd-detail-value { color: var(--text-secondary); font-weight: 500; }
+  .wd-detail-value.mono { font-family: var(--font-mono); }
+
+  /* Risk breakdown */
+  .risk-factor { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(42,47,46,0.3); }
+  .risk-factor:last-child { border-bottom: none; }
+  .risk-factor-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+  .risk-factor-icon.pass { background: var(--green-dim); color: var(--green); }
+  .risk-factor-icon.warn { background: var(--gold-dim); color: var(--gold); }
+  .risk-factor-icon.fail { background: var(--red-dim); color: var(--red); }
+  .risk-factor-text { flex: 1; font-size: 12px; color: var(--text-secondary); }
+  .risk-factor-text strong { color: var(--text-primary); font-weight: 600; }
+  .risk-factor-score { font-family: var(--font-mono); font-size: 11px; font-weight: 700; min-width: 30px; text-align: right; }
+  .risk-factor-score.pass { color: var(--green); }
+  .risk-factor-score.warn { color: var(--gold); }
+  .risk-factor-score.fail { color: var(--red); }
+
+  /* Action bar */
+  .wd-actions { display: flex; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .wd-btn-approve { padding: 11px 32px; background: var(--green); border: none; border-radius: var(--radius); color: #0A1F0A; font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; }
+  .wd-btn-reject { padding: 11px 32px; background: transparent; border: 1px solid var(--red); border-radius: var(--radius); color: var(--red); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .wd-btn-reject i { width: 14px; height: 14px; }
+
+  /* Wallet address */
+  .wallet-addr { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); background: var(--bg-input); padding: 6px 10px; border-radius: var(--radius); border: 1px solid var(--border); word-break: break-all; margin-top: 4px; }
+</style>
+</head>
+<body class="theme-crm">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-text">PBO Invest</div>
+      <div class="logo-sub logo-sub-crm">CRM</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item"><i data-lucide="layout-grid"></i> Dashboard</div>
+      <div class="nav-section-label">Clients</div>
+      <div class="nav-item"><i data-lucide="users"></i> Clients <span class="nav-badge">4,218</span></div>
+      <div class="nav-item"><i data-lucide="activity"></i> Trades</div>
+      <div class="nav-item active"><i data-lucide="circle-dollar-sign"></i> Transactions <span class="nav-badge-red">8</span></div>
+      <div class="nav-section-label">Communication</div>
+      <div class="nav-item"><i data-lucide="message-square"></i> Messages <span class="nav-badge">12</span></div>
+      <div class="nav-item"><i data-lucide="mail"></i> Email Templates</div>
+      <div class="nav-item"><i data-lucide="calendar-check"></i> Tasks <span class="nav-badge-red">5</span></div>
+      <div class="nav-section-label">Management</div>
+      <div class="nav-item"><i data-lucide="users-round"></i> Teams</div>
+      <div class="nav-item"><i data-lucide="user-cog"></i> Agents</div>
+      <div class="nav-item"><i data-lucide="file-check"></i> KYC Review <span class="nav-badge-red">3</span></div>
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item"><i data-lucide="bar-chart-3"></i> Analytics</div>
+      <div class="nav-item"><i data-lucide="shield"></i> Audit Log</div>
+      <div class="nav-item"><i data-lucide="settings"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">VE</div>
+        <div>
+          <div class="sidebar-user-name">Viktor Engstr&ouml;m</div>
+          <div class="sidebar-user-sub">Super Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="breadcrumb-bar">
+      <span class="breadcrumb-link">Transactions</span>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Pending Withdrawals</span>
+    </div>
+
+    <div class="wd-layout">
+      <!-- Queue -->
+      <div class="wd-queue">
+        <div class="wd-queue-header">
+          <span class="wd-queue-title">Pending Withdrawals</span>
+          <span class="wd-queue-count">8</span>
+        </div>
+
+        <div class="wd-item active">
+          <div class="wd-item-top">
+            <span class="wd-item-name">Ana Dimitrova</span>
+            <span class="wd-item-amount">$12,500</span>
+          </div>
+          <div class="wd-item-mid">
+            <span class="wd-item-method">USDT ERC-20</span>
+            <span class="risk-badge risk-high">Risk 72</span>
+            <span class="wd-item-time">14 min ago</span>
+          </div>
+        </div>
+
+        <div class="wd-item">
+          <div class="wd-item-top">
+            <span class="wd-item-name">Kenji Tanaka</span>
+            <span class="wd-item-amount">$3,200</span>
+          </div>
+          <div class="wd-item-mid">
+            <span class="wd-item-method">BTC</span>
+            <span class="risk-badge risk-mid">Risk 45</span>
+            <span class="wd-item-time">38 min ago</span>
+          </div>
+        </div>
+
+        <div class="wd-item">
+          <div class="wd-item-top">
+            <span class="wd-item-name">Marcus Klein</span>
+            <span class="wd-item-amount">$8,000</span>
+          </div>
+          <div class="wd-item-mid">
+            <span class="wd-item-method">Bank Wire</span>
+            <span class="risk-badge risk-low">Risk 12</span>
+            <span class="wd-item-time">1h ago</span>
+          </div>
+        </div>
+
+        <div class="wd-item">
+          <div class="wd-item-top">
+            <span class="wd-item-name">Isabelle Laurent</span>
+            <span class="wd-item-amount">$1,800</span>
+          </div>
+          <div class="wd-item-mid">
+            <span class="wd-item-method">ETH</span>
+            <span class="risk-badge risk-low">Risk 18</span>
+            <span class="wd-item-time">2h ago</span>
+          </div>
+        </div>
+
+        <div class="wd-item">
+          <div class="wd-item-top">
+            <span class="wd-item-name">Oleksandr Petrov</span>
+            <span class="wd-item-amount">$24,000</span>
+          </div>
+          <div class="wd-item-mid">
+            <span class="wd-item-method">USDT ERC-20</span>
+            <span class="risk-badge risk-mid">Risk 55</span>
+            <span class="wd-item-time">3h ago</span>
+          </div>
+        </div>
+
+        <div class="wd-item">
+          <div class="wd-item-top">
+            <span class="wd-item-name">James Fletcher</span>
+            <span class="wd-item-amount">$950</span>
+          </div>
+          <div class="wd-item-mid">
+            <span class="wd-item-method">BTC</span>
+            <span class="risk-badge risk-high">Risk 68</span>
+            <span class="wd-item-time">4h ago</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Panel -->
+      <div class="wd-review">
+        <div class="wd-review-header">
+          <div>
+            <div class="wd-review-title">Withdrawal Review</div>
+            <div class="wd-review-sub">Ana Dimitrova requesting $12,500 USDT withdrawal</div>
+          </div>
+          <div class="risk-score-big">
+            <div class="risk-score-circle high">
+              <span class="risk-score-number">72</span>
+              <span class="risk-score-label">Risk</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wd-grid">
+          <!-- Client Context -->
+          <div class="wd-card">
+            <div class="wd-card-header">Client Context</div>
+            <div class="wd-card-body">
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Client</span>
+                <span class="wd-detail-value">Ana Dimitrova</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Email</span>
+                <span class="wd-detail-value">ana.d@proton.me</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Country</span>
+                <span class="wd-detail-value">Bulgaria</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Account</span>
+                <span class="wd-detail-value mono">PBO-0051204 (Standard)</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Account Age</span>
+                <span class="wd-detail-value mono">12 days</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">KYC Status</span>
+                <span class="wd-detail-value" style="color: var(--green);">Verified</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Assigned Agent</span>
+                <span class="wd-detail-value">Tom&aacute;s Rivera</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financial Context -->
+          <div class="wd-card">
+            <div class="wd-card-header">Financial Context</div>
+            <div class="wd-card-body">
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Total Deposited</span>
+                <span class="wd-detail-value mono" style="color: var(--green);">$15,800</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Total Withdrawn</span>
+                <span class="wd-detail-value mono">$2,000</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Available Balance</span>
+                <span class="wd-detail-value mono">$14,200</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Open Trade Exposure</span>
+                <span class="wd-detail-value mono">$6,400</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Previous Withdrawals</span>
+                <span class="wd-detail-value mono">1 ($2,000)</span>
+              </div>
+              <div class="wd-detail-row">
+                <span class="wd-detail-label">Withdrawal Ratio</span>
+                <span class="wd-detail-value mono" style="color: var(--gold);">79.1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Withdrawal Details -->
+        <div class="wd-card" style="margin-bottom: 20px;">
+          <div class="wd-card-header">Withdrawal Details</div>
+          <div class="wd-card-body">
+            <div class="wd-detail-row">
+              <span class="wd-detail-label">Amount</span>
+              <span class="wd-detail-value mono" style="font-size: 16px; font-weight: 700; color: var(--text-primary);">$12,500.00 USDT</span>
+            </div>
+            <div class="wd-detail-row">
+              <span class="wd-detail-label">Network</span>
+              <span class="wd-detail-value">ERC-20 (Ethereum)</span>
+            </div>
+            <div style="margin-top: 6px;">
+              <span class="wd-detail-label" style="font-size: 11px; display: block; margin-bottom: 4px;">Destination Wallet</span>
+              <div class="wallet-addr">0xa81f7D2c91E3B4e8F27b9D6aF8d2e5C4b3A17d98</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Breakdown -->
+        <div class="wd-card" style="margin-bottom: 0;">
+          <div class="wd-card-header" style="display: flex; align-items: center; gap: 8px;">Risk Breakdown <span class="risk-badge risk-high">High Risk</span></div>
+          <div class="wd-card-body">
+            <div class="risk-factor">
+              <div class="risk-factor-icon pass"><i data-lucide="check" style="width:12px;height:12px;"></i></div>
+              <div class="risk-factor-text"><strong>KYC Verified</strong> &mdash; Identity confirmed, international passport</div>
+              <div class="risk-factor-score pass">0</div>
+            </div>
+            <div class="risk-factor">
+              <div class="risk-factor-icon fail"><i data-lucide="alert-triangle" style="width:12px;height:12px;"></i></div>
+              <div class="risk-factor-text"><strong>Account Age: 12 days</strong> &mdash; Very new account, below 30-day threshold</div>
+              <div class="risk-factor-score fail">65</div>
+            </div>
+            <div class="risk-factor">
+              <div class="risk-factor-icon warn"><i data-lucide="alert-triangle" style="width:12px;height:12px;"></i></div>
+              <div class="risk-factor-text"><strong>Withdrawal Ratio: 79.1%</strong> &mdash; Requesting most of deposits back</div>
+              <div class="risk-factor-score warn">55</div>
+            </div>
+            <div class="risk-factor">
+              <div class="risk-factor-icon fail"><i data-lucide="alert-triangle" style="width:12px;height:12px;"></i></div>
+              <div class="risk-factor-text"><strong>Amount: 6.25x previous max</strong> &mdash; $12,500 vs $2,000 previous largest</div>
+              <div class="risk-factor-score fail">90</div>
+            </div>
+            <div class="risk-factor">
+              <div class="risk-factor-icon pass"><i data-lucide="check" style="width:12px;height:12px;"></i></div>
+              <div class="risk-factor-text"><strong>Wallet unchanged</strong> &mdash; Same address as previous withdrawal</div>
+              <div class="risk-factor-score pass">0</div>
+            </div>
+            <div class="risk-factor">
+              <div class="risk-factor-icon warn"><i data-lucide="alert-triangle" style="width:12px;height:12px;"></i></div>
+              <div class="risk-factor-text"><strong>Open exposure: $6,400</strong> &mdash; Active positions while withdrawing</div>
+              <div class="risk-factor-score warn">40</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wd-actions">
+          <button class="wd-btn-approve">Approve Withdrawal</button>
+          <button class="wd-btn-reject"><i data-lucide="chevron-down"></i> Reject</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

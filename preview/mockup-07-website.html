@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Trade With Confidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { background: #F4F6F4; color: #1A1F1E; }
+
+  /* Navigation */
+  .site-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 64px; background: #FCFDFC; border-bottom: 1px solid #E8EBE9; position: sticky; top: 0; z-index: 10; }
+  .site-logo { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #1A3C34; letter-spacing: 0.3px; }
+  .site-nav-links { display: flex; gap: 32px; align-items: center; }
+  .site-nav-link { font-size: 13px; font-weight: 500; color: #4A524E; cursor: pointer; transition: color 0.15s; }
+  .site-nav-link:hover { color: #1A3C34; }
+  .site-nav-cta { padding: 9px 24px; background: #245E4A; color: #F4F6F4; font-size: 13px; font-weight: 600; border-radius: 4px; border: none; cursor: pointer; font-family: var(--font-body); transition: background 0.15s; }
+  .site-nav-cta:hover { background: #1A3C34; }
+  .site-nav-login { font-size: 13px; font-weight: 600; color: #245E4A; cursor: pointer; }
+
+  /* Hero */
+  .hero { padding: 80px 64px 60px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .hero-content {}
+  .hero-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #245E4A; background: rgba(36,94,74,0.08); padding: 6px 14px; border-radius: 2px; margin-bottom: 24px; }
+  .hero-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #4CA882; }
+  .hero-title { font-family: var(--font-display); font-size: 52px; font-weight: 700; line-height: 1.1; color: #1A3C34; margin-bottom: 20px; letter-spacing: -0.5px; }
+  .hero-title span { color: #C9A84C; }
+  .hero-desc { font-size: 16px; line-height: 1.7; color: #4A524E; margin-bottom: 32px; max-width: 480px; }
+  .hero-actions { display: flex; gap: 12px; align-items: center; margin-bottom: 32px; }
+  .hero-btn-primary { padding: 14px 36px; background: #245E4A; color: #F4F6F4; font-size: 14px; font-weight: 700; border-radius: 4px; border: none; cursor: pointer; font-family: var(--font-body); letter-spacing: 0.3px; transition: background 0.15s; }
+  .hero-btn-primary:hover { background: #1A3C34; }
+  .hero-btn-secondary { padding: 14px 36px; background: transparent; color: #245E4A; font-size: 14px; font-weight: 600; border-radius: 4px; border: 1px solid #245E4A; cursor: pointer; font-family: var(--font-body); transition: all 0.15s; }
+  .hero-btn-secondary:hover { background: rgba(36,94,74,0.05); }
+  .hero-trust { display: flex; gap: 24px; }
+  .hero-trust-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #6B7370; }
+  .hero-trust-item i { width: 16px; height: 16px; color: #4CA882; }
+
+  /* Dashboard preview */
+  .hero-preview { background: #171B1A; border-radius: 8px; border: 1px solid #2A2F2E; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,0.15); }
+  .preview-topbar { display: flex; align-items: center; padding: 10px 16px; border-bottom: 1px solid #2A2F2E; gap: 8px; }
+  .preview-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .preview-dot-r { background: #E53935; }
+  .preview-dot-y { background: #C9A84C; }
+  .preview-dot-g { background: #00C853; }
+  .preview-content { padding: 16px; }
+  .preview-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .preview-stat { background: #1E2423; border: 1px solid #2A2F2E; border-radius: 4px; padding: 12px; }
+  .preview-stat-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; color: #5C6662; margin-bottom: 4px; }
+  .preview-stat-value { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: #E8ECE9; }
+  .preview-chart { height: 120px; position: relative; }
+  .preview-chart svg { width: 100%; height: 100%; }
+
+  /* Account tiers */
+  .tiers-section { padding: 64px; max-width: 1200px; margin: 0 auto; }
+  .tiers-header { text-align: center; margin-bottom: 40px; }
+  .tiers-title { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #1A3C34; margin-bottom: 8px; }
+  .tiers-subtitle { font-size: 15px; color: #6B7370; }
+
+  .tiers-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .tier-card { background: #FCFDFC; border: 1px solid #E8EBE9; border-radius: 4px; padding: 24px 20px; text-align: center; transition: all 0.15s; }
+  .tier-card:hover { border-color: #4CA882; }
+  .tier-card-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 2px; color: #fff; margin-bottom: 14px; }
+  .tier-card-min { font-size: 11px; color: #6B7370; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .tier-card-amount { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: #1A3C34; margin-bottom: 12px; }
+  .tier-card-features { font-size: 12px; color: #4A524E; line-height: 1.8; }
+  .tier-card-btn { display: block; width: 100%; padding: 10px; margin-top: 16px; border: 1px solid #E8EBE9; border-radius: 4px; background: transparent; color: #245E4A; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--font-body); transition: all 0.15s; }
+  .tier-card-btn:hover { background: rgba(36,94,74,0.05); border-color: #245E4A; }
+
+  /* Footer strip */
+  .footer-strip { padding: 32px 64px; border-top: 1px solid #E8EBE9; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .footer-legal { font-size: 11px; color: #6B7370; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-link { font-size: 11px; color: #6B7370; cursor: pointer; }
+  .footer-link:hover { color: #245E4A; }
+</style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav">
+    <div class="site-logo">PBO Invest</div>
+    <div class="site-nav-links">
+      <span class="site-nav-link">Trading</span>
+      <span class="site-nav-link">Account Types</span>
+      <span class="site-nav-link">About</span>
+      <span class="site-nav-link">Support</span>
+      <span class="site-nav-login">Log In</span>
+      <button class="site-nav-cta">Open Account</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span> Now accepting new accounts</div>
+      <h1 class="hero-title">Trade the world's markets with <span>precision</span></h1>
+      <p class="hero-desc">Access forex, crypto, indices, and commodities from a single platform. Built for traders who take their capital seriously.</p>
+      <div class="hero-actions">
+        <button class="hero-btn-primary">Start Trading</button>
+        <button class="hero-btn-secondary">View Account Types</button>
+      </div>
+      <div class="hero-trust">
+        <div class="hero-trust-item"><i data-lucide="shield-check"></i> KYC Verified</div>
+        <div class="hero-trust-item"><i data-lucide="lock"></i> 256-bit Encryption</div>
+        <div class="hero-trust-item"><i data-lucide="clock"></i> 24/5 Support</div>
+      </div>
+    </div>
+
+    <div class="hero-preview">
+      <div class="preview-topbar">
+        <span class="preview-dot preview-dot-r"></span>
+        <span class="preview-dot preview-dot-y"></span>
+        <span class="preview-dot preview-dot-g"></span>
+        <span style="font-family: var(--font-mono); font-size: 10px; color: #5C6662; margin-left: 8px;">Traders Room</span>
+      </div>
+      <div class="preview-content">
+        <div class="preview-stats">
+          <div class="preview-stat">
+            <div class="preview-stat-label">Balance</div>
+            <div class="preview-stat-value">$142,680</div>
+          </div>
+          <div class="preview-stat">
+            <div class="preview-stat-label">Active Trades</div>
+            <div class="preview-stat-value" style="color:#00C853;">12</div>
+          </div>
+          <div class="preview-stat">
+            <div class="preview-stat-label">P&L (7d)</div>
+            <div class="preview-stat-value" style="color:#00C853;">+$3,841</div>
+          </div>
+        </div>
+        <div class="preview-chart">
+          <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00C853" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#00C853" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,90 L30,85 L60,78 L90,82 L120,70 L150,58 L180,52 L210,48 L240,42 L270,38 L300,32 L330,28 L360,22 L400,15 L400,120 L0,120 Z" fill="url(#chartGrad)"/>
+            <polyline points="0,90 30,85 60,78 90,82 120,70 150,58 180,52 210,48 240,42 270,38 300,32 330,28 360,22 400,15" fill="none" stroke="#00C853" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Account Tiers -->
+  <section class="tiers-section">
+    <div class="tiers-header">
+      <h2 class="tiers-title">Choose Your Account</h2>
+      <p class="tiers-subtitle">Five tiers designed for every stage of your trading journey</p>
+    </div>
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <span class="tier-card-badge" style="background: linear-gradient(135deg, #6B1D34, #B84D6A);">Mini</span>
+        <div class="tier-card-min">Minimum deposit</div>
+        <div class="tier-card-amount">$250</div>
+        <div class="tier-card-features">Leverage 1:100<br>All instruments<br>Standard support</div>
+        <button class="tier-card-btn">Get Started</button>
+      </div>
+      <div class="tier-card">
+        <span class="tier-card-badge" style="background: linear-gradient(135deg, #245E4A, #4CA882);">Standard</span>
+        <div class="tier-card-min">Minimum deposit</div>
+        <div class="tier-card-amount">$1,000</div>
+        <div class="tier-card-features">Leverage 1:100<br>All instruments<br>Priority support</div>
+        <button class="tier-card-btn">Get Started</button>
+      </div>
+      <div class="tier-card">
+        <span class="tier-card-badge" style="background: linear-gradient(135deg, #1A3C34, #2E7D5E);">Classic</span>
+        <div class="tier-card-min">Minimum deposit</div>
+        <div class="tier-card-amount">$10,000</div>
+        <div class="tier-card-features">Leverage 1:100<br>All instruments<br>Account manager</div>
+        <button class="tier-card-btn">Get Started</button>
+      </div>
+      <div class="tier-card" style="border-color: #C9A84C;">
+        <span class="tier-card-badge" style="background: linear-gradient(135deg, #A3832B, #D4B968); color: #1A1400;">Pro Invest</span>
+        <div class="tier-card-min">Minimum deposit</div>
+        <div class="tier-card-amount">$50,000</div>
+        <div class="tier-card-features">Leverage 1:100<br>All instruments<br>Senior manager<br>Oriel AI access</div>
+        <button class="tier-card-btn" style="border-color: #C9A84C; color: #A3832B;">Get Started</button>
+      </div>
+      <div class="tier-card">
+        <span class="tier-card-badge" style="background: linear-gradient(135deg, #0A1F1A, #C9A84C);">Quantum</span>
+        <div class="tier-card-min">Minimum deposit</div>
+        <div class="tier-card-amount">$250,000</div>
+        <div class="tier-card-features">Leverage 1:100<br>All instruments<br>Dedicated team<br>Oriel AI Elite</div>
+        <button class="tier-card-btn">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-strip">
+    <span class="footer-legal">PBO Invest is operated by Pragma Business Outlook LLC. Trading involves risk.</span>
+    <div class="footer-links">
+      <span class="footer-link">Terms of Service</span>
+      <span class="footer-link">Privacy Policy</span>
+      <span class="footer-link">Risk Disclosure</span>
+      <span class="footer-link">AML/KYC Policy</span>
+    </div>
+  </footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Traders Room Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<link rel="stylesheet" href="mockup-layout.css">
+<link rel="stylesheet" href="mockup-components.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-tr">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-text">PBO Invest</div>
+      <div class="logo-sub logo-sub-tr">Traders Room</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active"><i data-lucide="layout-grid"></i> Dashboard</div>
+      <div class="nav-item"><i data-lucide="activity"></i> Trading Terminal</div>
+
+      <div class="nav-section-label">Accounts</div>
+      <div class="nav-item"><i data-lucide="clipboard-list"></i> My Accounts <span class="nav-badge">3</span></div>
+      <div class="nav-item"><i data-lucide="circle-dollar-sign"></i> Deposit</div>
+      <div class="nav-item"><i data-lucide="arrow-left-right"></i> Withdraw</div>
+      <div class="nav-item"><i data-lucide="clock"></i> Transaction History</div>
+
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item"><i data-lucide="message-square"></i> Messages <span class="nav-badge">2</span></div>
+      <div class="nav-item"><i data-lucide="user"></i> Profile</div>
+      <div class="nav-item"><i data-lucide="bell"></i> Notifications <span class="nav-badge">5</span></div>
+
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item nav-item-gold"><i data-lucide="sparkles"></i> Oriel AI</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">MK</div>
+        <div>
+          <div class="sidebar-user-name">Marcus Klein</div>
+          <div class="sidebar-user-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b9d4d8cbdaccca97d2f9d6cccdd5d6d6d297dad6d4">[email&#160;protected]</a></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-greeting">Good morning, <strong>Marcus</strong></div>
+      <div class="topbar-actions">
+        <span class="status-live"><span class="status-live-dot"></span> Markets Open</span>
+        <button class="btn"><i data-lucide="activity"></i> Trade</button>
+        <button class="btn btn-primary"><i data-lucide="plus"></i> Deposit</button>
+        <button class="btn btn-icon notification-dot"><i data-lucide="bell"></i></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Balance</div>
+          <div class="stat-value">$142,680.50</div>
+          <div class="stat-change positive">+2.4%</div>
+          <div class="stat-sub">Across 3 accounts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Trades</div>
+          <div class="stat-value">12</div>
+          <div class="stat-change positive">+3 today</div>
+          <div class="stat-sub">6 Forex / 4 Crypto / 2 Indices</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Available for Trading</div>
+          <div class="stat-value">$98,430.25</div>
+          <div class="stat-sub">$44,250.25 in open positions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total P&L (7d)</div>
+          <div class="stat-value text-green">+$3,841.60</div>
+          <div class="stat-change positive">+2.77%</div>
+          <div class="stat-sub">Last updated just now</div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <div>
+          <div class="section-header">
+            <div class="section-title">Trading Accounts</div>
+            <div class="section-action">View All</div>
+          </div>
+          <div class="accounts-grid">
+            <div class="account-card">
+              <div class="account-card-header">
+                <span class="account-number">PBO-0042871</span>
+                <span class="tier-badge tier-pro">Pro Invest</span>
+              </div>
+              <div class="account-balance">$89,240.30</div>
+              <div class="account-pnl positive">+$2,180.50 (+2.50%)</div>
+              <div class="account-meta">
+                <div>Trades <span class="account-meta-value">7</span></div>
+                <div>Leverage <span class="account-meta-value">1:100</span></div>
+              </div>
+            </div>
+            <div class="account-card">
+              <div class="account-card-header">
+                <span class="account-number">PBO-0042872</span>
+                <span class="tier-badge tier-standard">Standard</span>
+              </div>
+              <div class="account-balance">$38,440.20</div>
+              <div class="account-pnl positive">+$1,241.10 (+3.34%)</div>
+              <div class="account-meta">
+                <div>Trades <span class="account-meta-value">4</span></div>
+                <div>Leverage <span class="account-meta-value">1:100</span></div>
+              </div>
+            </div>
+            <div class="account-card">
+              <div class="account-card-header">
+                <span class="account-number">PBO-0042873</span>
+                <span class="tier-badge tier-mini">Mini</span>
+              </div>
+              <div class="account-balance">$15,000.00</div>
+              <div class="account-pnl negative">-$420.00 (-2.72%)</div>
+              <div class="account-meta">
+                <div>Trades <span class="account-meta-value">1</span></div>
+                <div>Leverage <span class="account-meta-value">1:100</span></div>
+              </div>
+            </div>
+            <div class="account-card-new">
+              <div class="account-card-new-icon">+</div>
+              <div class="account-card-new-text">Open New Account</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <div class="market-strip">
+            <div class="market-strip-header">Market Overview</div>
+            <div class="market-item">
+              <div><div class="market-symbol">EUR/USD</div><div class="market-name">Euro / US Dollar</div></div>
+              <div><div class="market-price">1.0847</div><div class="market-change positive">+0.12%</div></div>
+            </div>
+            <div class="market-item">
+              <div><div class="market-symbol">BTC/USD</div><div class="market-name">Bitcoin</div></div>
+              <div><div class="market-price">67,842.50</div><div class="market-change positive">+1.83%</div></div>
+            </div>
+            <div class="market-item">
+              <div><div class="market-symbol">XAU/USD</div><div class="market-name">Gold</div></div>
+              <div><div class="market-price">2,341.80</div><div class="market-change negative">-0.24%</div></div>
+            </div>
+            <div class="market-item">
+              <div><div class="market-symbol">GBP/JPY</div><div class="market-name">Pound / Yen</div></div>
+              <div><div class="market-price">193.264</div><div class="market-change positive">+0.38%</div></div>
+            </div>
+            <div class="market-item">
+              <div><div class="market-symbol">US500</div><div class="market-name">S&P 500</div></div>
+              <div><div class="market-price">5,248.30</div><div class="market-change negative">-0.09%</div></div>
+            </div>
+          </div>
+
+          <div class="manager-card">
+            <div class="manager-card-label">Your Finance Manager</div>
+            <div class="manager-info">
+              <div class="manager-avatar">DL<div class="manager-online"></div></div>
+              <div>
+                <div class="manager-name">Daniel Larsson</div>
+                <div class="manager-email"><a href="/cdn-c   </div>
+
+          <div class="calendar-card">
+            <div class="panel-header">Economic Calendar</div>
+            <div class="calendar-item">
+              <div class="calendar-time">14:30</div>
+              <div><div class="calendar-event-name">US Non-Farm Payrolls</div><div class="calendar-event-country">United States</div></div>
+              <div class="calendar-impact"><div class="calendar-impact-dot active"></div><div class="calendar-impact-dot active"></div><div class="calendar-impact-dot active"></div></div>
+            </div>
+            <div class="calendar-item">
+              <div class="calendar-time">16:00</div>
+              <div><div class="calendar-event-name">ISM Services PMI</div><div class="calendar-event-country">United States</div></div>
+              <div class="calendar-impact"><div class="calendar-impact-dot active"></div><div class="calendar-impact-dot active"></div><div class="calendar-impact-dot"></div></div>
+            </div>
+            <div class="calendar-item">
+              <div class="calendar-time">Tomorrow</div>
+              <div><div class="calendar-event-name">ECB Rate Decision</div><div class="calendar-event-country">European Union</div></div>
+              <div class="calendar-impact"><div class="calendar-impact-dot active"></div><div class="calendar-impact-dot active"></div><div class="calendar-impact-dot active"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Platform Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proposal.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">PBO Invest</div>
+  <div class="nav-right">
+    <span class="nav-label">Proposal / March 2026</span>
+    <a href="preview/" class="nav-preview">View Live Preview</a>
+    <a href="contract/" class="nav-preview" style="background: transparent; border: 1px solid var(--border); color: var(--green-700);">View Contract</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- ==================== HERO ==================== -->
+  <div class="hero">
+    <div class="hero-prepared">Prepared by The Brick Dev Studios</div>
+    <h1 class="hero-title">Your complete platform,<br>rebuilt from the <span>ground up</span></h1>
+    <p class="hero-desc">A modern, secure, compliance-ready trading platform to replace your existing system. Everything you need to run PBO Invest at scale, with the Pragma handbook business and Oriel AI built into the same ecosystem.</p>
+  </div>
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <div class="section">
+    <div class="section-label">01 / Overview</div>
+    <div class="section-title">What you are getting</div>
+    <p>We are building PBO Invest as three connected applications that share a single database. When a client deposits in the Traders Room, your agents see it immediately in the CRM. When an agent edits a trade, the client sees the update in real time. Everything is connected, everything is tracked, everything is auditable.</p>
+    <p>The full build covers the Traders Room (client portal), CRM (agent and admin workspace), public website, Pragma Business Outlook handbook site, Oriel AI subscription feature, mobile apps for Android and iOS, and desktop software for Windows and macOS.</p>
+  </div>
+
+  <!-- ==================== TRADERS ROOM ==================== -->
+  <div class="section">
+    <div class="section-label">02 / Traders Room</div>
+    <div class="section-title">Where your clients trade</div>
+    <p>The Traders Room is a mobile-first single-page application built for the 60% of your clients who trade from their phones. It replaces the current PHP/jQuery Traders Room with a modern React interface that loads instantly and updates in real time via WebSocket.</p>
+
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <span class="feature-block-name">Traders Room Features</span>
+        <span class="feature-block-tag tag-tr">14 Routes</span>
+      </div>
+      <div class="feature-block-body">
+        <div class="feature-sub">Dashboard</div>
+        <ul class="feature-list">
+          <li>Portfolio overview with total balance, active trades, available margin, and 7-day P&L</li>
+          <li>Trading account cards showing individual balances, P&L, and tier badge</li>
+          <li>Market overview strip with live prices for forex, crypto, indices, and commodities</li>
+          <li>Assigned finance manager card with direct message link</li>
+          <li>Economic calendar showing upcoming high-impact events</li>
+          <li>Up to 5 trading accounts per client, each with independent balance and trade history</li>
+        </ul>
+
+        <div class="feature-sub">Trading Terminal</div>
+        <ul class="feature-list">
+          <li>Full-screen charting with TradingView Lightweight Charts (candlestick, line, area)</li>
+          <li>Multiple timeframes (1M, 5M, 15M, 1H, 4H, 1D, 1W)</li>
+          <li>Technical indicators and drawing tools</li>
+          <li>Order panel with Market, Limit, and Stop order types</li>
+          <li>Buy/Sell toggle with live bid/ask prices and spread display</li>
+          <li>Configurable leverage (1:10, 1:25, 1:50, 1:100)</li>
+          <li>Stop Loss and Take Profit on every order</li>
+          <li>Open positions table with real-time P&L, close button on each trade</li>
+          <li>Pending orders and trade history tabs</li>
+          <li>Live price data from Twelve Data API, cached through Redis for speed</li>
+        </ul>
+
+        <div class="feature-sub">Deposits and Withdrawals</div>
+        <ul class="feature-list">
+          <li>Card deposits via Stripe (max $1,000 per transaction, 3% fee configurable)</li>
+          <li>Crypto deposits: BTC, ETH, and USDT (ERC-20) with generated deposit addresses</li>
+          <li>Real-time deposit confirmation via Stripe webhooks and blockchain monitoring</li>
+          <li>Withdrawal requests submitted to admin queue (all withdrawals are manual review)</li>
+          <li>Full transaction history with status tracking (pending, confirmed, rejected)</li>
+          <li>Minimum deposit: $250</li>
+        </ul>
+
+        <div class="feature-sub">Account and Identity</div>
+        <ul class="feature-list">
+          <li>KYC document upload (passport, ID, proof of address) with status tracking</li>
+          <li>Profile management (personal info, phone, timezone)</li>
+          <li>TOTP two-factor authentication setup</li>
+          <li>Password change with session invalidation</li>
+          <li>Notification centre (deposits, trade updates, system alerts, promotions)</li>
+          <li>In-app messaging with assigned agent</li>
+          <li>15 transactional email types via Resend API</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot: Dashboard -->
+  <div class="screenshot">
+    <img src="img-dashboard.png" alt="Traders Room Dashboard">
+    <div class="screenshot-caption">
+      <span>Traders Room / Dashboard</span>
+      <span>Semi-dark theme</span>
+    </div>
+  </div>
+
+  <!-- Screenshot: Terminal -->
+  <div class="screenshot">
+    <img src="img-terminal.png" alt="Trading Terminal">
+    <div class="screenshot-caption">
+      <span>Traders Room / Trading Terminal</span>
+      <span>Live charts, order panel, positions</span>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT TIERS ==================== -->
+  <div class="section">
+    <div class="section-label">03 / Account Tiers</div>
+    <div class="section-title">Five tiers, all configurable</div>
+    <p>Every tier offers the same instruments and leverage. The tiers are differentiated by minimum deposit and the level of service your team provides. All tier names, minimums, and parameters are configurable from the CRM without code changes.</p>
+
+    <table class="tiers-table">
+      <thead><tr><th>Tier</th><th>Min Deposit</th><th>Leverage</th><th>Service Level</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tier-pip" style="background:linear-gradient(135deg,#6B1D34,#B84D6A);"></span>Mini</td><td class="mono">$250</td><td class="mono">1:100</td><td>Standard support</td></tr>
+        <tr><td><span class="tier-pip" style="background:linear-gradient(135deg,#245E4A,#4CA882);"></span>Standard</td><td class="mono">$1,000</td><td class="mono">1:100</td><td>Priority support</td></tr>
+        <tr><td><span class="tier-pip" style="background:linear-gradient(135deg,#1A3C34,#2E7D5E);"></span>Classic</td><td class="mono">$10,000</td><td class="mono">1:100</td><td>Account manager</td></tr>
+        <tr><td><span class="tier-pip" style="background:linear-gradient(135deg,#A3832B,#D4B968);"></span>Pro Invest</td><td class="mono">$50,000</td><td class="mono">1:100</td><td>Senior manager + Oriel AI</td></tr>
+        <tr><td><span class="tier-pip" style="background:linear-gradient(135deg,#0A1F1A,#C9A84C);"></span>Quantum System Pro</td><td class="mono">$250,000</td><td class="mono">1:100</td><td>Dedicated team + Oriel Elite</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== CRM ==================== -->
+  <div class="section">
+    <div class="section-label">04 / CRM</div>
+    <div class="section-title">Where your team works</div>
+    <p>The CRM replaces your current PHP admin panel with a full-featured agent workspace. Three roles with strict permission boundaries. 28 routes, 75+ API endpoints. Every action logged, every trade edit auditable, every client interaction tracked on a unified timeline.</p>
+
+    <!-- Role Matrix -->
+    <table class="role-table">
+      <thead><tr><th>Capability</th><th>Super Admin</th><th>Team Leader</th><th>Agent</th></tr></thead>
+      <tbody>
+        <tr><td>Client Access</td><td>All clients</td><td>Team clients</td><td>Own clients only</td></tr>
+        <tr><td>Trade Editing</td><td>Any trade</td><td>Team trades</td><td>Own client trades</td></tr>
+        <tr><td>Deposits/Withdrawals</td><td>Approve/reject all</td><td>View team only</td><td>View own clients</td></tr>
+        <tr><td>KYC Review</td><td>Full access</td><td>Team (if granted)</td><td>No access</td></tr>
+        <tr><td>Analytics</td><td>Platform-wide</td><td>Team-scoped</td><td>Personal stats</td></tr>
+        <tr><td>Agent Management</td><td>All agents</td><td>Team agents</td><td>Self only</td></tr>
+        <tr><td>System Settings</td><td>Full control</td><td>No access</td><td>No access</td></tr>
+        <tr><td>Audit Log</td><td>Full access</td><td>Team actions</td><td>Own actions</td></tr>
+      </tbody>
+    </table>
+
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <span class="feature-block-name">CRM Features</span>
+        <span class="feature-block-tag tag-crm">28 Routes / 75+ Endpoints</span>
+      </div>
+      <div class="feature-block-body">
+        <div class="feature-sub">Client Management</div>
+        <ul class="feature-list">
+          <li>Client directory with advanced filters (status, country, tier, agent, deposit range, date range)</li>
+          <li>Bulk actions: assign agent, change status, export CSV</li>
+          <li>10-category lead scoring system (New, Contacted, Interested, Deposited, Active, High Priority, VIP, Dormant, Declined, Closed)</li>
+          <li>Unified Client Timeline showing every deposit, trade, call, email, note, login, and KYC event in chronological order</li>
+          <li>Client behaviour tracking: page views, deposit page visits, session duration, actionable engagement signals</li>
+          <li>UTM and lead source attribution from registration through first deposit</li>
+        </ul>
+
+        <div class="feature-sub">Trade and Transaction Management</div>
+        <ul class="feature-list">
+          <li>Full trade editing: entry price, current price, leverage, side (buy/sell), stop loss, take profit</li>
+          <li>Complete audit trail on every edit (who changed what, when, before/after values)</li>
+          <li>Deposit confirmation workflow with Stripe transaction verification</li>
+          <li>Withdrawal approval queue with automated risk scoring (0-100 based on 6 weighted factors)</li>
+          <li>Reject with reason: insufficient KYC, suspicious activity, exceeds limit, custom</li>
+          <li>Platform wallet editor for managing crypto deposit addresses</li>
+        </ul>
+
+        <div class="feature-sub">Communication</div>
+        <ul class="feature-list">
+          <li>VoIP calling from the browser via Telnyx WebRTC (click-to-call from any client page)</li>
+          <li>Call recording stored to Cloudflare R2, playable from the client timeline</li>
+          <li>Post-call workflow: outcome, notes, follow-up scheduling (mandatory)</li>
+          <li>Call monitoring for supervisors: Listen, Whisper, and Barge modes</li>
+          <li>10 pre-seeded email templates with variable support (client name, balance, agent name)</li>
+          <li>Custom email compose with open and click tracking via Resend</li>
+          <li>Live chat between agent and client via WebSocket</li>
+          <li>In-app message inbox grouped by client conversation</li>
+        </ul>
+
+        <div class="feature-sub">Analytics and Reporting</div>
+        <ul class="feature-list">
+          <li>Revenue over time (line chart, 30/60/90 day toggle)</li>
+          <li>Conversion funnel: Registered to Contacted to Interested to Deposited to Active Trader</li>
+          <li>Agent Performance Scoring: 100-point composite (conversion rate, deposit volume, response time, retention, task completion)</li>
+          <li>Agent leaderboard ranked by composite score (week/month/quarter/all time)</li>
+          <li>Team comparison with revenue, conversion rate, and client distribution</li>
+          <li>Revenue attribution by lead source, campaign (UTM), country, account tier, and deposit method</li>
+          <li>Deposits by method breakdown (Card, BTC, ETH, USDT)</li>
+          <li>Exportable reports for compliance and management review</li>
+        </ul>
+
+        <div class="feature-sub">Tasks and Workflow</div>
+        <ul class="feature-list">
+          <li>Scheduled tasks auto-generated from call outcomes and system triggers</li>
+          <li>Manual task creation with due date, priority, and client assignment</li>
+          <li>Overdue task alerts and dashboard widget</li>
+          <li>KYC review queue with document viewer and approve/reject flow</li>
+          <li>Agent onboarding system with guided setup and permission escalation</li>
+        </ul>
+
+        <div class="feature-sub">Compliance and Audit</div>
+        <ul class="feature-list">
+          <li>Immutable trade edit history (nothing can be deleted, only appended)</li>
+          <li>Agent activity logging: every action recorded with before/after snapshots</li>
+          <li>7-year data retention in line with financial compliance standards</li>
+          <li>Full audit log searchable by agent, action type, client, and date range</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshot: CRM -->
+  <div class="screenshot">
+    <img src="img-crm.png" alt="CRM Client Timeline">
+    <div class="screenshot-caption">
+      <span>CRM / Client Detail + Activity Timeline</span>
+      <span>Full dark theme</span>
+    </div>
+  </div>
+
+  <!-- ==================== WEBSITE ==================== -->
+  <div class="section">
+    <div class="section-label">05 / Public Website</div>
+    <div class="section-title">pboinvest.com</div>
+    <p>The main marketing and registration site for PBO Invest. Warm light theme designed to build trust and convert visitors into registered clients.</p>
+
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <span class="feature-block-name">Website Features</span>
+        <span class="feature-block-tag tag-light">Warm Light Theme</span>
+      </div>
+      <div class="feature-block-body">
+        <ul class="feature-list">
+          <li>Hero section with platform preview, account type overview, and registration CTA</li>
+          <li>Account types page with all 5 tiers, features, and minimum deposits</li>
+          <li>Client registration with email verification and KYC onboarding flow</li>
+          <li>Legal pages: Terms of Service, Privacy Policy, Risk Disclosure, AML/KYC Policy, Cookie Policy, Refund Policy, Data Processing Agreement</li>
+          <li>About page with company information and trust signals</li>
+          <li>Support/contact section</li>
+          <li>Handbook sales section cross-selling Pragma Business Outlook products</li>
+          <li>SEO-optimised, fast loading, responsive across all devices</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRAGMA ==================== -->
+  <div class="section">
+    <div class="section-label">06 / Pragma Business Outlook</div>
+    <div class="section-title">getpbo.com</div>
+    <p>A standalone website for selling finance and business handbooks, registered as a US LLC in Wyoming. This operates as its own business entity but shares the Stripe account and cross-promotes with PBO Invest.</p>
+
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <span class="feature-block-name">Pragma Features</span>
+        <span class="feature-block-tag tag-light">Warm Light Theme</span>
+      </div>
+      <div class="feature-block-body">
+        <ul class="feature-list">
+          <li>Product catalogue for digital handbooks (PDF + ePub format)</li>
+          <li>Stripe checkout for one-time handbook purchases</li>
+          <li>Instant digital delivery after payment confirmation</li>
+          <li>User accounts with purchase history and download library</li>
+          <li>Blog section for market analysis and educational content</li>
+          <li>Training courses section (expandable post-launch)</li>
+          <li>Cross-platform account linking with PBO Invest (shared auth)</li>
+          <li>Cross-sell banner linking to PBO Invest trading accounts</li>
+          <li>US LLC entity: Pragma Business Outlook LLC, Wyoming, via Northwest Registered Agent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORIEL AI ==================== -->
+  <div class="section">
+    <div class="section-label">07 / Oriel AI</div>
+    <div class="section-title">Subscription revenue built in</div>
+    <p>Oriel AI is a trade insights feature that lives inside the Traders Room. It launches as a "Coming Soon" page with a waitlist, then goes live when subscription revenue covers the AI API costs with margin. This creates a new recurring revenue stream on top of the trading platform.</p>
+
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <span class="feature-block-name">Oriel AI Features</span>
+        <span class="feature-block-tag tag-oriel">Post-Launch Phase</span>
+      </div>
+      <div class="feature-block-body">
+        <div class="feature-sub">Pre-Launch (Included in Build)</div>
+        <ul class="feature-list single-col">
+          <li>"Coming Soon" landing page within Traders Room with Oriel branding (gold hexagonal mark)</li>
+          <li>Three subscription tiers: Basic ($29/mo), Pro ($79/mo), Elite ($199/mo)</li>
+          <li>Waitlist signup with email collection and selected tier preference</li>
+          <li>Live counter showing number of waitlist subscribers (social proof)</li>
+          <li>Stripe recurring subscription setup for all three tiers</li>
+        </ul>
+
+        <div class="feature-sub">Post-Launch Features</div>
+        <ul class="feature-list">
+          <li>Daily AI-generated market summary delivered in-app and via email</li>
+          <li>Personalised trade ideas based on client trading history with confidence scores</li>
+          <li>Sentiment analysis aggregating news and social media per instrument</li>
+          <li>Portfolio-level risk analysis (concentration, correlation, exposure)</li>
+          <li>Real-time push notification signals for significant price movements (Pro tier and above)</li>
+          <li>Custom alert setup for price thresholds and volume spikes</li>
+          <li>1-on-1 AI consultation sessions (Elite tier)</li>
+          <li>API access for programmatic signal consumption (Elite tier)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE + DESKTOP ==================== -->
+  <div class="section">
+    <div class="section-label">08 / Mobile and Desktop Apps</div>
+    <div class="section-title">Every platform covered</div>
+
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <span class="feature-block-name">App Distribution</span>
+        <span class="feature-block-tag tag-tr">4 Platforms</span>
+      </div>
+      <div class="feature-block-body">
+        <ul class="feature-list">
+          <li>Android app published on Google Play Store</li>
+          <li>iOS app published on Apple App Store</li>
+          <li>Windows desktop application with installer</li>
+          <li>macOS desktop application</li>
+          <li>All apps share the same codebase as the web platform for consistency</li>
+          <li>Push notifications for deposits, trade updates, and Oriel AI signals</li>
+          <li>Touch-optimised trading terminal with bottom tab navigation on mobile</li>
+          <li>Auto-update mechanism for desktop apps</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INVESTMENT ==================== -->
+  <div class="section">
+    <div class="section-label">09 / Investment</div>
+    <div class="section-title">Three clean numbers</div>
+    <p>The full cost to build, run, and continuously develop your platform.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card featured">
+        <div class="pricing-label">Build</div>
+        <div class="pricing-amount">$40,840</div>
+        <div class="pricing-period">One-time</div>
+        <div class="pricing-desc">Full platform development including LLC formation, domains, and setup costs</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-label">Run</div>
+        <div class="pricing-amount">$950</div>
+        <div class="pricing-period">Per month</div>
+        <div class="pricing-desc">Server hosting, market data API, email, VoIP, cloud storage, monitoring</div>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-label">Develop</div>
+        <div class="pricing-amount">$1,500</div>
+        <div class="pricing-period">Per month</div>
+        <div class="pricing-desc">Bug fixes, security patches, new features, priority support (~20hrs/month)</div>
+      </div>
+    </div>
+
+    <p>Operations and development retainer start at platform launch, not during the build phase. Your total monthly commitment post-launch is <span class="highlight">$2,450/month</span>.</p>
+  </div>
+
+  <!-- ==================== PAYMENT SCHEDULE ==================== -->
+  <div class="section">
+    <div class="section-label">10 / Payment Schedule</div>
+    <div class="section-title">30 / 25 / 25 / 20 structure</div>
+    <p>Development fee is split across four milestones tied to real deliverables. You pay as we deliver.</p>
+
+    <table class="schedule-table">
+      <thead><tr><th>Milestone</th><th>Trigger</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Project Kickoff</strong></td><td>Contract signing</td><td>$12,840</td></tr>
+        <tr><td><strong>Milestone 2</strong></td><td>Website + Traders Room core live (~Month 2)</td><td>$10,000</td></tr>
+        <tr><td><strong>Milestone 3</strong></td><td>CRM core + deposits/withdrawals live (~Month 3-4)</td><td>$10,000</td></tr>
+        <tr><td><strong>Platform Launch</strong></td><td>Full launch + handover (~Month 4-6)</td><td>$8,000</td></tr>
+      </tbody>
+    </table>
+
+    <p>The first payment includes $840 for LLC formation and setup costs (domain registration for 3 years, Google Play developer account, Apple Developer account, Windows code signing certificate).</p>
+  </div>
+
+  <!-- ==================== COMPARISON ==================== -->
+  <div class="section">
+    <div class="section-label">11 / What This Replaces</div>
+    <div class="section-title">Build vs. buy</div>
+    <p>If you were to assemble the same functionality from off-the-shelf managed services, this is what it would cost.</p>
+
+    <div class="comparison">
+      <div class="comparison-card theirs">
+        <div class="comparison-card-label">SaaS Alternatives (Year 1)</div>
+        <div class="comparison-price">$150K+</div>
+        <div class="comparison-note">Monthly subscriptions, vendor lock-in, no customisation</div>
+        <ul class="comparison-list">
+          <li>MetaTrader white-label: $5,000-$15,000/month</li>
+          <li>HubSpot or Salesforce CRM: $1,200-$3,600/month</li>
+          <li>Twilio or RingCentral VoIP: $500-$2,000/month</li>
+          <li>Managed cloud hosting: $500-$2,000/month</li>
+          <li>Custom integration work and setup fees</li>
+          <li>You never own the code or the data</li>
+        </ul>
+      </div>
+      <div class="comparison-card ours">
+        <div class="comparison-card-label">PBO Invest Custom Build (Year 1)</div>
+        <div class="comparison-price">~$70,000</div>
+        <div class="comparison-note">$40,840 build + $2,450/month from launch</div>
+        <ul class="comparison-list">
+          <li>You own every line of code</li>
+          <li>Self-hosted, no vendor lock-in or monthly licence fees</li>
+          <li>Built specifically for your workflow and your team</li>
+          <li>Full control over pricing, fees, and feature rollout</li>
+          <li>One developer who knows the entire system top to bottom</li>
+          <li>Ongoing feature development included in retainer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TIMELINE ==================== -->
+  <div class="section">
+    <div class="section-label">12 / Timeline</div>
+    <div class="section-title">4 to 6 months from first payment</div>
+    <p>All specifications are already written. 23 database tables designed, 100+ API endpoints mapped, every screen documented. There is no discovery phase. This is pure execution.</p>
+
+    <div class="timeline-grid">
+      <div class="timeline-card">
+        <div class="timeline-month">Month 1-2</div>
+        <div class="timeline-deliverable">Foundation + Traders Room</div>
+        <div class="timeline-detail">LLC filing, server deployment, API scaffolding, auth system, website, Traders Room core (dashboard, terminal, deposits, withdrawals, Stripe + crypto payments live)</div>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-month">Month 3-4</div>
+        <div class="timeline-deliverable">CRM + Communications</div>
+        <div class="timeline-detail">Client management, trades, transactions, KYC review, analytics suite, email templates, task system, VoIP integration, live chat, team and agent management</div>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-month">Month 5-6</div>
+        <div class="timeline-deliverable">Apps + Polish + Launch</div>
+        <div class="timeline-detail">Pragma handbook site, mobile and desktop apps, data migration from existing system, testing, security audit, performance tuning, go-live</div>
+      </div>
+    </div>
+
+    <p>Second payment ($10,000) triggers at Month 2 when the Traders Room is live. Third payment ($10,000) when the CRM core is functional. Final payment ($8,000) at full platform launch.</p>
+  </div>
+
+  <!-- ==================== RETAINER ==================== -->
+  <div class="section">
+    <div class="section-label">13 / Retainer</div>
+    <div class="section-title">Ongoing development</div>
+    <p>After launch, the $1,500/month retainer covers everything you need to keep the platform running and improving.</p>
+
+    <div class="retainer-box">
+      <div class="retainer-title">What the retainer includes</div>
+      <div class="retainer-detail">
+        <strong>24-hour priority bug fixes.</strong> Security patches and server management. Performance monitoring and tuning. Monthly health reports. Minor feature updates and improvements. New feature development at approximately 20 hours per month. Priority support with direct access to the developer who built the system.
+        <br><br>
+        <strong>12-month minimum commitment.</strong> Auto-renews annually. 60-day written notice to cancel. Development hours do not roll over between months. Major feature additions that exceed the monthly allocation are quoted separately at a preferential retainer-client rate.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== REVENUE ==================== -->
+  <div class="section">
+    <div class="section-label">14 / Revenue</div>
+    <div class="section-title">End-user fees generate income</div>
+    <p>Your platform charges fees to clients. Every fee listed below is fully configurable from the CRM admin panel. These are not costs to you. They are revenue generators.</p>
+    <p><strong>Card deposit fee:</strong> 3% processing fee passed to the client (covers Stripe fees with margin). <strong>Withdrawal fee:</strong> Configurable per withdrawal method (crypto, bank wire). <strong>Trading spread:</strong> You control the markup on every instrument. <strong>Oriel AI subscriptions:</strong> $29, $79, or $199/month per subscriber, pure recurring revenue.</p>
+    <p>All fee parameters are set from Settings in the CRM and can be adjusted at any time without code changes.</p>
+  </div>
+
+  <!-- ==================== CTA ==================== -->
+  <div class="cta-section">
+    <div class="cta-title">Ready to move forward?</div>
+    <div class="cta-desc">The specifications are written. The mockups are built. The next step is yours.</div>
+    <div style="display: flex; gap: 12px; justify-content: center;">
+      <a href="preview/" class="cta-btn">View the Live Preview</a>
+      <a href="contract/" class="cta-btn" style="background: transparent; border: 1px solid var(--green-700); color: var(--green-700);">Review the Contract</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>Prepared by The Brick Dev Studios / March 2026</span>
+    <span class="footer-badge">Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>

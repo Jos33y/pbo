@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Oriel AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<link rel="stylesheet" href="mockup-layout.css">
+<link rel="stylesheet" href="mockup-components.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .oriel-content { padding: 0; overflow-y: auto; height: calc(100vh - 56px); }
+
+  /* Hero */
+  .oriel-hero { padding: 64px 48px 48px; text-align: center; position: relative; overflow: hidden; }
+  .oriel-hero::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%); pointer-events: none; }
+
+  /* Hexagon mark */
+  .oriel-mark { width: 72px; height: 72px; margin: 0 auto 24px; position: relative; }
+  .oriel-hex { width: 72px; height: 72px; }
+
+  .oriel-tagline { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .oriel-title { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; line-height: 1.1; }
+  .oriel-title span { color: var(--gold); }
+  .oriel-subtitle { font-size: 15px; color: var(--text-secondary); max-width: 500px; margin: 0 auto 32px; line-height: 1.7; }
+
+  /* Waitlist counter */
+  .oriel-counter { display: inline-flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 20px; margin-bottom: 40px; }
+  .oriel-counter-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--gold); }
+  .oriel-counter-label { font-size: 12px; color: var(--text-muted); }
+  .oriel-counter-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border-light); }
+
+  /* Feature cards */
+  .oriel-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 48px 48px; max-width: 900px; margin: 0 auto; }
+  .oriel-feature { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; text-align: center; }
+  .oriel-feature-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--gold-dim); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; color: var(--gold); }
+  .oriel-feature-icon i { width: 18px; height: 18px; }
+  .oriel-feature-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+  .oriel-feature-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* Pricing tiers */
+  .oriel-pricing { padding: 0 48px 48px; max-width: 900px; margin: 0 auto; }
+  .oriel-pricing-header { text-align: center; margin-bottom: 24px; }
+  .oriel-pricing-title { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .oriel-pricing-sub { font-size: 12px; color: var(--text-muted); }
+
+  .oriel-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .oriel-tier { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; transition: border-color 0.15s; }
+  .oriel-tier:hover { border-color: var(--border-light); }
+  .oriel-tier.featured { border-color: rgba(201,168,76,0.4); position: relative; }
+  .oriel-tier-popular { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #1A1400; background: var(--gold); padding: 3px 12px; border-radius: 0 0 4px 4px; }
+  .oriel-tier-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 8px; }
+  .oriel-tier-price { font-family: var(--font-mono); font-size: 32px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+  .oriel-tier-period { font-size: 11px; color: var(--text-muted); margin-bottom: 16px; }
+  .oriel-tier-features { list-style: none; padding: 0; }
+  .oriel-tier-features li { font-size: 12px; color: var(--text-secondary); padding: 4px 0; display: flex; align-items: center; gap: 8px; }
+  .oriel-tier-features li i { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
+  .oriel-tier-btn { display: block; width: 100%; padding: 10px; margin-top: 16px; border-radius: var(--radius); font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.5px; text-align: center; transition: all 0.15s; }
+  .oriel-tier-btn-default { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+  .oriel-tier-btn-default:hover { border-color: var(--gold); color: var(--gold); }
+  .oriel-tier-btn-gold { background: var(--gold); border: 1px solid var(--gold); color: #1A1400; }
+  .oriel-tier-btn-gold:hover { background: #D4B968; }
+
+  /* CTA section */
+  .oriel-cta { padding: 32px 48px 48px; max-width: 500px; margin: 0 auto; text-align: center; }
+  .oriel-cta-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; }
+  .oriel-email-row { display: flex; gap: 8px; }
+  .oriel-email-input { flex: 1; padding: 10px 14px; background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; outline: none; }
+  .oriel-email-input:focus { border-color: var(--gold); }
+  .oriel-email-input::placeholder { color: var(--text-muted); }
+  .oriel-email-btn { padding: 10px 24px; background: var(--gold); border: none; border-radius: var(--radius); color: #1A1400; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font-body); white-space: nowrap; }
+  .oriel-cta-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+</style>
+</head>
+<body class="theme-tr">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-text">PBO Invest</div>
+      <div class="logo-sub logo-sub-tr">Traders Room</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item"><i data-lucide="layout-grid"></i> Dashboard</div>
+      <div class="nav-item"><i data-lucide="activity"></i> Trading Terminal</div>
+      <div class="nav-section-label">Accounts</div>
+      <div class="nav-item"><i data-lucide="clipboard-list"></i> My Accounts <span class="nav-badge">3</span></div>
+      <div class="nav-item"><i data-lucide="circle-dollar-sign"></i> Deposit</div>
+      <div class="nav-item"><i data-lucide="arrow-left-right"></i> Withdraw</div>
+      <div class="nav-item"><i data-lucide="clock"></i> Transaction History</div>
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item"><i data-lucide="message-square"></i> Messages <span class="nav-badge">2</span></div>
+      <div class="nav-item"><i data-lucide="user"></i> Profile</div>
+      <div class="nav-item"><i data-lucide="bell"></i> Notifications <span class="nav-badge">5</span></div>
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item nav-item-gold active"><i data-lucide="sparkles"></i> Oriel AI</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">MK</div>
+        <div>
+          <div class="sidebar-user-name">Marcus Klein</div>
+          <div class="sidebar-user-sub">marcus.k@outlook.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--gold);">Oriel AI</div>
+      <div class="topbar-actions">
+        <span style="font-size: 11px; color: var(--text-muted);">Coming Q2 2026</span>
+      </div>
+    </header>
+
+    <div class="oriel-content">
+      <!-- Hero -->
+      <div class="oriel-hero">
+        <div class="oriel-mark">
+          <svg class="oriel-hex" viewBox="0 0 72 72" fill="none">
+            <!-- Hexagon outline -->
+            <polygon points="36,4 66,20 66,52 36,68 6,52 6,20" stroke="#C9A84C" stroke-width="1.5" fill="none" stroke-opacity="0.6"/>
+            <!-- Inner perspective lines -->
+            <line x1="36" y1="20" x2="20" y2="30" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.3"/>
+            <line x1="36" y1="20" x2="52" y2="30" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.3"/>
+            <line x1="20" y1="30" x2="20" y2="46" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.3"/>
+            <line x1="52" y1="30" x2="52" y2="46" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.3"/>
+            <line x1="20" y1="46" x2="36" y2="54" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.3"/>
+            <line x1="52" y1="46" x2="36" y2="54" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.3"/>
+            <!-- Eye / golden dot -->
+            <circle cx="36" cy="36" r="5" fill="#C9A84C" fill-opacity="0.8"/>
+            <circle cx="36" cy="36" r="8" stroke="#C9A84C" stroke-width="0.8" fill="none" stroke-opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="oriel-tagline">See What Others Can't</div>
+        <h1 class="oriel-title">AI-Powered <span>Trade Insights</span></h1>
+        <p class="oriel-subtitle">Oriel analyses the markets you trade and delivers personalised intelligence. Daily summaries, trade ideas, sentiment signals, and portfolio risk analysis.</p>
+
+        <div class="oriel-counter">
+          <span class="oriel-counter-num">1,247</span>
+          <span class="oriel-counter-label">traders on the waitlist</span>
+          <span class="oriel-counter-dot"></span>
+          <span class="oriel-counter-label">Launching Q2 2026</span>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="oriel-features">
+        <div class="oriel-feature">
+          <div class="oriel-feature-icon"><i data-lucide="newspaper"></i></div>
+          <div class="oriel-feature-title">Daily Market Brief</div>
+          <div class="oriel-feature-desc">AI-generated morning summary covering every market you trade. Key events, movers, and what to watch.</div>
+        </div>
+        <div class="oriel-feature">
+          <div class="oriel-feature-icon"><i data-lucide="target"></i></div>
+          <div class="oriel-feature-title">Trade Ideas</div>
+          <div class="oriel-feature-desc">Personalised opportunities based on your trading history. Entry, exit, and confidence scores.</div>
+        </div>
+        <div class="oriel-feature">
+          <div class="oriel-feature-icon"><i data-lucide="shield-alert"></i></div>
+          <div class="oriel-feature-title">Risk Analysis</div>
+          <div class="oriel-feature-desc">Portfolio-level risk assessment. Concentration alerts, correlation warnings, and suggested adjustments.</div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="oriel-pricing">
+        <div class="oriel-pricing-header">
+          <div class="oriel-pricing-title">Choose Your Plan</div>
+          <div class="oriel-pricing-sub">Cancel anytime. Billed monthly via Stripe.</div>
+        </div>
+        <div class="oriel-tiers">
+          <div class="oriel-tier">
+            <div class="oriel-tier-name">Basic</div>
+            <div class="oriel-tier-price">$29</div>
+            <div class="oriel-tier-period">per month</div>
+            <ul class="oriel-tier-features">
+              <li><i data-lucide="check"></i> Daily market summary</li>
+              <li><i data-lucide="check"></i> Top 5 trade ideas</li>
+              <li><i data-lucide="check"></i> Basic sentiment analysis</li>
+            </ul>
+            <button class="oriel-tier-btn oriel-tier-btn-default">Join Waitlist</button>
+          </div>
+          <div class="oriel-tier featured">
+            <div class="oriel-tier-popular">Most Popular</div>
+            <div class="oriel-tier-name">Pro</div>
+            <div class="oriel-tier-price">$79</div>
+            <div class="oriel-tier-period">per month</div>
+            <ul class="oriel-tier-features">
+              <li><i data-lucide="check"></i> Everything in Basic</li>
+              <li><i data-lucide="check"></i> Real-time signals</li>
+              <li><i data-lucide="check"></i> Portfolio analysis</li>
+              <li><i data-lucide="check"></i> Custom risk alerts</li>
+            </ul>
+            <button class="oriel-tier-btn oriel-tier-btn-gold">Join Waitlist</button>
+          </div>
+          <div class="oriel-tier">
+            <div class="oriel-tier-name">Elite</div>
+            <div class="oriel-tier-price">$199</div>
+            <div class="oriel-tier-period">per month</div>
+            <ul class="oriel-tier-features">
+              <li><i data-lucide="check"></i> Everything in Pro</li>
+              <li><i data-lucide="check"></i> 1-on-1 AI sessions</li>
+              <li><i data-lucide="check"></i> Custom alerts + API</li>
+              <li><i data-lucide="check"></i> Priority support</li>
+            </ul>
+            <button class="oriel-tier-btn oriel-tier-btn-default">Join Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email CTA -->
+      <div class="oriel-cta">
+        <div class="oriel-cta-title">Get notified when Oriel launches</div>
+        <div class="oriel-email-row">
+          <input type="email" class="oriel-email-input" placeholder="Your email address" value="marcus.k@outlook.com">
+          <button class="oriel-email-btn">Notify Me</button>
+        </div>
+        <div class="oriel-cta-note">We will only email you when Oriel AI is ready. No spam, ever.</div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

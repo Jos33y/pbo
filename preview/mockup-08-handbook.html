@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pragma Business Outlook — Finance Handbooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { background: #F4F6F4; color: #1A1F1E; }
+
+  .pragma-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 64px; background: #FCFDFC; border-bottom: 1px solid #E8EBE9; }
+  .pragma-logo { display: flex; align-items: center; gap: 10px; }
+  .pragma-logo-mark { width: 36px; height: 36px; background: #245E4A; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #F4F6F4; }
+  .pragma-logo-text { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: #1A3C34; }
+  .pragma-logo-sub { font-size: 10px; color: #6B7370; letter-spacing: 0.5px; }
+  .pragma-nav-links { display: flex; gap: 28px; align-items: center; }
+  .pragma-nav-link { font-size: 13px; font-weight: 500; color: #4A524E; cursor: pointer; }
+  .pragma-nav-link:hover { color: #1A3C34; }
+  .pragma-nav-cta { padding: 9px 20px; background: #245E4A; color: #F4F6F4; font-size: 13px; font-weight: 600; border-radius: 4px; border: none; cursor: pointer; font-family: var(--font-body); }
+
+  /* Hero */
+  .pragma-hero { padding: 80px 64px 60px; max-width: 900px; margin: 0 auto; text-align: center; }
+  .pragma-hero-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #245E4A; margin-bottom: 20px; }
+  .pragma-hero-title { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1.15; color: #1A3C34; margin-bottom: 16px; }
+  .pragma-hero-desc { font-size: 16px; line-height: 1.7; color: #4A524E; max-width: 600px; margin: 0 auto 32px; }
+
+  /* Handbook grid */
+  .handbooks { padding: 0 64px 64px; max-width: 1200px; margin: 0 auto; }
+  .handbooks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .handbook-card { background: #FCFDFC; border: 1px solid #E8EBE9; border-radius: 4px; overflow: hidden; transition: all 0.2s; cursor: pointer; }
+  .handbook-card:hover { border-color: #4CA882; transform: translateY(-2px); }
+
+  .handbook-cover { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .handbook-cover-1 { background: linear-gradient(135deg, #1A3C34 0%, #2E7D5E 100%); }
+  .handbook-cover-2 { background: linear-gradient(135deg, #4A1526 0%, #8C2848 40%, #6B1D34 100%); }
+  .handbook-cover-3 { background: linear-gradient(135deg, #1A2A1E 0%, #C9A84C 100%); }
+  .handbook-cover-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #F4F6F4; text-align: center; padding: 0 24px; line-height: 1.3; }
+  .handbook-cover-edition { position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); padding: 3px 8px; border-radius: 2px; }
+
+  .handbook-body { padding: 20px; }
+  .handbook-title { font-size: 15px; font-weight: 700; color: #1A3C34; margin-bottom: 6px; }
+  .handbook-desc { font-size: 12px; color: #6B7370; line-height: 1.6; margin-bottom: 14px; }
+  .handbook-meta { display: flex; align-items: center; justify-content: space-between; }
+  .handbook-price { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: #1A3C34; }
+  .handbook-format { font-size: 10px; color: #A8ADA9; text-transform: uppercase; letter-spacing: 0.5px; }
+  .handbook-btn { display: block; width: 100%; padding: 10px; margin-top: 14px; background: #245E4A; color: #F4F6F4; border: none; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.5px; transition: background 0.15s; }
+  .handbook-btn:hover { background: #1A3C34; }
+
+  /* Features strip */
+  .features-strip { padding: 48px 64px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 1px solid #E8EBE9; }
+  .feature-item { text-align: center; }
+  .feature-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(36,94,74,0.08); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; color: #245E4A; }
+  .feature-icon i { width: 18px; height: 18px; }
+  .feature-title { font-size: 13px; font-weight: 700; color: #1A3C34; margin-bottom: 4px; }
+  .feature-desc { font-size: 11px; color: #6B7370; line-height: 1.5; }
+
+  /* Cross-sell bar */
+  .crosssell { padding: 32px 64px; max-width: 1200px; margin: 0 auto; }
+  .crosssell-card { background: #1A3C34; border-radius: 4px; padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .crosssell-text { color: #F4F6F4; }
+  .crosssell-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .crosssell-desc { font-size: 13px; color: rgba(244,246,244,0.6); }
+  .crosssell-btn { padding: 12px 28px; background: #C9A84C; color: #1A1400; border: none; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: var(--font-body); }
+
+  /* Footer */
+  .pragma-footer { padding: 32px 64px; border-top: 1px solid #E8EBE9; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #A8ADA9; }
+</style>
+</head>
+<body>
+
+  <nav class="pragma-nav">
+    <div class="pragma-logo">
+      <div class="pragma-logo-mark">P</div>
+      <div>
+        <div class="pragma-logo-text">Pragma</div>
+        <div class="pragma-logo-sub">Business Outlook</div>
+      </div>
+    </div>
+    <div class="pragma-nav-links">
+      <span class="pragma-nav-link">Handbooks</span>
+      <span class="pragma-nav-link">Blog</span>
+      <span class="pragma-nav-link">Courses</span>
+      <span class="pragma-nav-link">About</span>
+      <button class="pragma-nav-cta">Sign In</button>
+    </div>
+  </nav>
+
+  <section class="pragma-hero">
+    <div class="pragma-hero-tag">Pragma Business Outlook</div>
+    <h1 class="pragma-hero-title">Finance handbooks for the serious investor</h1>
+    <p class="pragma-hero-desc">Practical, no-fluff guides covering trading strategy, economic analysis, and wealth building. Written by practitioners, not academics.</p>
+  </section>
+
+  <section class="handbooks">
+    <div class="handbooks-grid">
+      <div class="handbook-card">
+        <div class="handbook-cover handbook-cover-1">
+          <span class="handbook-cover-edition">2026 Edition</span>
+          <div class="handbook-cover-title">The Complete Forex Trading Handbook</div>
+        </div>
+        <div class="handbook-body">
+          <div class="handbook-title">The Complete Forex Trading Handbook</div>
+          <div class="handbook-desc">From currency pairs to risk management. Everything you need to trade forex with discipline and consistency.</div>
+          <div class="handbook-meta">
+            <span class="handbook-price">$49</span>
+            <span class="handbook-format">PDF + ePub</span>
+          </div>
+          <button class="handbook-btn">Purchase</button>
+        </div>
+      </div>
+
+      <div class="handbook-card">
+        <div class="handbook-cover handbook-cover-2">
+          <span class="handbook-cover-edition">2026 Edition</span>
+          <div class="handbook-cover-title">Crypto Investment Fundamentals</div>
+        </div>
+        <div class="handbook-body">
+          <div class="handbook-title">Crypto Investment Fundamentals</div>
+          <div class="handbook-desc">Bitcoin, Ethereum, and beyond. How to evaluate projects, manage risk, and build a crypto portfolio that survives bear markets.</div>
+          <div class="handbook-meta">
+            <span class="handbook-price">$39</span>
+            <span class="handbook-format">PDF + ePub</span>
+          </div>
+          <button class="handbook-btn">Purchase</button>
+        </div>
+      </div>
+
+      <div class="handbook-card">
+        <div class="handbook-cover handbook-cover-3">
+          <span class="handbook-cover-edition">2026 Edition</span>
+          <div class="handbook-cover-title">Global Economic Analysis for Traders</div>
+        </div>
+        <div class="handbook-body">
+          <div class="handbook-title">Global Economic Analysis for Traders</div>
+          <div class="handbook-desc">Read economic calendars, central bank signals, and macro trends. Turn economic data into trading conviction.</div>
+          <div class="handbook-meta">
+            <span class="handbook-price">$59</span>
+            <span class="handbook-format">PDF + ePub</span>
+          </div>
+          <button class="handbook-btn">Purchase</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon"><i data-lucide="download"></i></div>
+      <div class="feature-title">Instant Download</div>
+      <div class="feature-desc">Access your handbooks immediately after purchase</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i data-lucide="refresh-cw"></i></div>
+      <div class="feature-title">Free Updates</div>
+      <div class="feature-desc">Annual editions delivered to your library at no extra cost</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i data-lucide="credit-card"></i></div>
+      <div class="feature-title">Secure Payment</div>
+      <div class="feature-desc">Powered by Stripe with 256-bit encryption</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i data-lucide="book-open"></i></div>
+      <div class="feature-title">Practical Focus</div>
+      <div class="feature-desc">Written by traders, for traders. No filler, no theory for its own sake</div>
+    </div>
+  </section>
+
+  <section class="crosssell">
+    <div class="crosssell-card">
+      <div class="crosssell-text">
+        <div class="crosssell-title">Ready to put knowledge into practice?</div>
+        <div class="crosssell-desc">Open a PBO Invest trading account and trade the markets covered in our handbooks.</div>
+      </div>
+      <button class="crosssell-btn">Open Trading Account</button>
+    </div>
+  </section>
+
+  <footer class="pragma-footer">
+    <span>Pragma Business Outlook LLC. Wyoming, USA.</span>
+    <span>Terms / Privacy / Contact</span>
+  </footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

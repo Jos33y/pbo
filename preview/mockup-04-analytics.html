@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — CRM Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup-base.css">
+<link rel="stylesheet" href="mockup-layout.css">
+<link rel="stylesheet" href="mockup-components.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .analytics-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+
+  /* Period toggle */
+  .period-toggle { display: flex; gap: 1px; background: var(--border); border-radius: var(--radius); overflow: hidden; }
+  .period-btn { padding: 5px 14px; background: var(--crm-bg-card); color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; border: none; font-family: var(--font-body); transition: all 0.15s; }
+  .period-btn.active { background: var(--crm-bg-hover); color: var(--text-primary); }
+
+  /* Cards */
+  .analytics-card { background: var(--crm-bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .analytics-card-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .analytics-card-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+  .analytics-card-body { padding: 20px; }
+
+  /* Revenue chart placeholder */
+  .chart-placeholder { height: 200px; position: relative; }
+  .chart-line-area { position: absolute; bottom: 0; left: 0; right: 0; }
+
+  /* Funnel */
+  .funnel-row { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; }
+  .funnel-label { width: 100px; font-size: 11px; color: var(--text-secondary); text-align: right; font-weight: 500; }
+  .funnel-bar-track { flex: 1; height: 28px; background: rgba(42,47,46,0.4); border-radius: 2px; position: relative; overflow: hidden; }
+  .funnel-bar-fill { height: 100%; border-radius: 2px; display: flex; align-items: center; padding-left: 10px; transition: width 0.6s; }
+  .funnel-bar-fill span { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.9); white-space: nowrap; }
+  .funnel-count { width: 60px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-primary); }
+  .funnel-pct { width: 50px; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-align: right; }
+
+  /* Leaderboard */
+  .leaderboard-row { display: flex; align-items: center; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  .leaderboard-row:last-child { border-bottom: none; }
+  .leaderboard-row:hover { background: var(--crm-bg-hover); }
+  .leaderboard-rank { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .rank-1 { background: var(--gold-dim); color: var(--gold); }
+  .rank-2 { background: rgba(168,173,169,0.15); color: #A8ADA9; }
+  .rank-3 { background: rgba(201,138,76,0.12); color: #C98A4C; }
+  .rank-default { background: rgba(42,47,46,0.5); color: var(--text-muted); }
+  .leaderboard-agent { flex: 1; }
+  .leaderboard-agent-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .leaderboard-agent-team { font-size: 10px; color: var(--text-muted); }
+  .leaderboard-stat { text-align: right; min-width: 70px; }
+  .leaderboard-stat-value { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--text-primary); }
+  .leaderboard-stat-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Score badge */
+  .score-badge { font-family: var(--font-mono); font-size: 14px; font-weight: 700; width: 40px; height: 40px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .score-high { background: var(--green-dim); color: var(--green); }
+  .score-mid { background: var(--gold-dim); color: var(--gold); }
+
+  /* Deposit method breakdown */
+  .method-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .method-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .method-name { font-size: 12px; color: var(--text-secondary); flex: 1; }
+  .method-bar-track { width: 120px; height: 6px; background: rgba(42,47,46,0.5); border-radius: 3px; overflow: hidden; }
+  .method-bar-fill { height: 100%; border-radius: 3px; }
+  .method-value { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-primary); min-width: 65px; text-align: right; }
+  .method-pct { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); min-width: 35px; text-align: right; }
+
+  /* Top bar additions */
+  .topbar-title { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+</style>
+</head>
+<body class="theme-crm">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-text">PBO Invest</div>
+      <div class="logo-sub logo-sub-crm">CRM</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item"><i data-lucide="layout-grid"></i> Dashboard</div>
+
+      <div class="nav-section-label">Clients</div>
+      <div class="nav-item"><i data-lucide="users"></i> Clients <span class="nav-badge">4,218</span></div>
+      <div class="nav-item"><i data-lucide="activity"></i> Trades</div>
+      <div class="nav-item"><i data-lucide="circle-dollar-sign"></i> Transactions <span class="nav-badge-red">8</span></div>
+
+      <div class="nav-section-label">Communication</div>
+      <div class="nav-item"><i data-lucide="message-square"></i> Messages <span class="nav-badge">12</span></div>
+      <div class="nav-item"><i data-lucide="mail"></i> Email Templates</div>
+      <div class="nav-item"><i data-lucide="calendar-check"></i> Tasks <span class="nav-badge-red">5</span></div>
+
+      <div class="nav-section-label">Management</div>
+      <div class="nav-item"><i data-lucide="users-round"></i> Teams</div>
+      <div class="nav-item"><i data-lucide="user-cog"></i> Agents</div>
+      <div class="nav-item"><i data-lucide="file-check"></i> KYC Review <span class="nav-badge-red">3</span></div>
+
+      <div class="nav-section-label">Insights</div>
+      <div class="nav-item active"><i data-lucide="bar-chart-3"></i> Analytics</div>
+      <div class="nav-item"><i data-lucide="shield"></i> Audit Log</div>
+      <div class="nav-item"><i data-lucide="settings"></i> Settings</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">VE</div>
+        <div>
+          <div class="sidebar-user-name">Viktor Engstr&ouml;m</div>
+          <div class="sidebar-user-sub">Super Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">Analytics</div>
+      <div class="topbar-actions">
+        <div class="period-toggle">
+          <button class="period-btn">7D</button>
+          <button class="period-btn active">30D</button>
+          <button class="period-btn">90D</button>
+          <button class="period-btn">YTD</button>
+        </div>
+        <button class="btn"><i data-lucide="download"></i> Export</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Scorecards -->
+      <div class="stats-row" style="grid-template-columns: repeat(6, 1fr);">
+        <div class="stat-card">
+          <div class="stat-label">Revenue (30d)</div>
+          <div class="stat-value" style="font-size:20px;">$487,240</div>
+          <div class="stat-change positive">+18.3%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New Clients</div>
+          <div class="stat-value" style="font-size:20px;">312</div>
+          <div class="stat-change positive">+24.1%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Conversion Rate</div>
+          <div class="stat-value" style="font-size:20px;">17.1%</div>
+          <div class="stat-change positive">+2.3pp</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Traders</div>
+          <div class="stat-value" style="font-size:20px;">1,847</div>
+          <div class="stat-change positive">+8.6%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Deposit</div>
+          <div class="stat-value" style="font-size:20px;">$2,340</div>
+          <div class="stat-change negative">-4.2%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Churn Rate</div>
+          <div class="stat-value" style="font-size:20px;">3.8%</div>
+          <div class="stat-change positive">-0.6pp</div>
+        </div>
+      </div>
+
+      <!-- Revenue chart + Deposit methods -->
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <span class="analytics-card-title">Revenue Over Time</span>
+            <div class="period-toggle">
+              <button class="period-btn">Daily</button>
+              <button class="period-btn active">Weekly</button>
+            </div>
+          </div>
+          <div class="analytics-card-body">
+            <div class="chart-placeholder">
+              <svg width="100%" height="200" viewBox="0 0 600 200" preserveAspectRatio="none">
+                <!-- Grid -->
+                <line x1="0" y1="40" x2="600" y2="40" stroke="rgba(42,47,46,0.4)" stroke-width="0.5"/>
+                <line x1="0" y1="80" x2="600" y2="80" stroke="rgba(42,47,46,0.4)" stroke-width="0.5"/>
+                <line x1="0" y1="120" x2="600" y2="120" stroke="rgba(42,47,46,0.4)" stroke-width="0.5"/>
+                <line x1="0" y1="160" x2="600" y2="160" stroke="rgba(42,47,46,0.4)" stroke-width="0.5"/>
+                <!-- Area fill -->
+                <path d="M0,160 L50,145 L100,130 L150,138 L200,118 L250,105 L300,95 L350,88 L400,72 L450,65 L500,58 L550,48 L600,35 L600,200 L0,200 Z" fill="url(#revenueGrad)" opacity="0.3"/>
+                <!-- Line -->
+                <polyline points="0,160 50,145 100,130 150,138 200,118 250,105 300,95 350,88 400,72 450,65 500,58 550,48 600,35" fill="none" stroke="#00C853" stroke-width="2"/>
+                <!-- Dots on key points -->
+                <circle cx="600" cy="35" r="3" fill="#00C853"/>
+                <circle cx="550" cy="48" r="2" fill="#00C853" opacity="0.6"/>
+                <defs>
+                  <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00C853" stop-opacity="0.4"/>
+                    <stop offset="100%" stop-color="#00C853" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Y labels -->
+                <text x="4" y="38" fill="#5C6662" font-family="IBM Plex Mono" font-size="9">$600K</text>
+                <text x="4" y="78" fill="#5C6662" font-family="IBM Plex Mono" font-size="9">$450K</text>
+                <text x="4" y="118" fill="#5C6662" font-family="IBM Plex Mono" font-size="9">$300K</text>
+                <text x="4" y="158" fill="#5C6662" font-family="IBM Plex Mono" font-size="9">$150K</text>
+                <!-- X labels -->
+                <text x="50" y="198" fill="#5C6662" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">W1</text>
+                <text x="200" y="198" fill="#5C6662" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">W2</text>
+                <text x="350" y="198" fill="#5C6662" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">W3</text>
+                <text x="500" y="198" fill="#5C6662" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">W4</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <span class="analytics-card-title">Deposits by Method</span>
+          </div>
+          <div class="analytics-card-body">
+            <div class="method-row">
+              <span class="method-dot" style="background: #00C853;"></span>
+              <span class="method-name">Card (Stripe)</span>
+              <div class="method-bar-track"><div class="method-bar-fill" style="width:65%; background: #00C853;"></div></div>
+              <span class="method-value">$316,700</span>
+              <span class="method-pct">65%</span>
+            </div>
+            <div class="method-row">
+              <span class="method-dot" style="background: #F7931A;"></span>
+              <span class="method-name">Bitcoin (BTC)</span>
+              <div class="method-bar-track"><div class="method-bar-fill" style="width:18%; background: #F7931A;"></div></div>
+              <span class="method-value">$87,703</span>
+              <span class="method-pct">18%</span>
+            </div>
+            <div class="method-row">
+              <span class="method-dot" style="background: #627EEA;"></span>
+              <span class="method-name">Ethereum (ETH)</span>
+              <div class="method-bar-track"><div class="method-bar-fill" style="width:10%; background: #627EEA;"></div></div>
+              <span class="method-value">$48,724</span>
+              <span class="method-pct">10%</span>
+            </div>
+            <div class="method-row">
+              <span class="method-dot" style="background: #26A17B;"></span>
+              <span class="method-name">Tether (USDT)</span>
+              <div class="method-bar-track"><div class="method-bar-fill" style="width:7%; background: #26A17B;"></div></div>
+              <span class="method-value">$34,113</span>
+              <span class="method-pct">7%</span>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+              <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px;">
+                <span style="color: var(--text-muted);">Top Country</span>
+                <span style="color: var(--text-primary); font-weight: 600;">Nigeria (41%)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 8px;">
+                <span style="color: var(--text-muted);">Top Account Tier</span>
+                <span style="color: var(--text-primary); font-weight: 600;">Standard (38%)</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                <span style="color: var(--text-muted);">Top Lead Source</span>
+                <span style="color: var(--text-primary); font-weight: 600;">Google Ads (52%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conversion Funnel -->
+      <div class="analytics-card" style="margin-bottom: 24px;">
+        <div class="analytics-card-header">
+          <span class="analytics-card-title">Conversion Funnel (30 Days)</span>
+          <div class="topbar-actions">
+            <button class="btn" style="font-size:11px; padding: 4px 10px;"><i data-lucide="filter" style="width:12px;height:12px;"></i> Filters</button>
+          </div>
+        </div>
+        <div class="analytics-card-body">
+          <div class="funnel-row">
+            <span class="funnel-label">Registered</span>
+            <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:100%; background: var(--green-700);"><span>1,247</span></div></div>
+            <span class="funnel-count">1,247</span>
+            <span class="funnel-pct">100%</span>
+          </div>
+          <div class="funnel-row">
+            <span class="funnel-label">Contacted</span>
+            <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:71.5%; background: var(--green-500);"><span>892</span></div></div>
+            <span class="funnel-count">892</span>
+            <span class="funnel-pct">71.5%</span>
+          </div>
+          <div class="funnel-row">
+            <span class="funnel-label">Interested</span>
+            <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:42.8%; background: var(--green-300);"><span>534</span></div></div>
+            <span class="funnel-count">534</span>
+            <span class="funnel-pct">42.8%</span>
+          </div>
+          <div class="funnel-row">
+            <span class="funnel-label">Deposited</span>
+            <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:17.1%; background: var(--gold);"><span>213</span></div></div>
+            <span class="funnel-count">213</span>
+            <span class="funnel-pct">17.1%</span>
+          </div>
+          <div class="funnel-row">
+            <span class="funnel-label">Active Trader</span>
+            <div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:12.5%; background: #C9A84C;"><span>156</span></div></div>
+            <span class="funnel-count">156</span>
+            <span class="funnel-pct">12.5%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Leaderboard + Team comparison -->
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <span class="analytics-card-title">Agent Leaderboard</span>
+            <div class="period-toggle">
+              <button class="period-btn">Week</button>
+              <button class="period-btn active">Month</button>
+              <button class="period-btn">Quarter</button>
+            </div>
+          </div>
+          <div>
+            <div class="leaderboard-row">
+              <div class="leaderboard-rank rank-1">1</div>
+              <div class="leaderboard-agent">
+                <div class="leaderboard-agent-name">Sarah Chen</div>
+                <div class="leaderboard-agent-team">Team Alpha</div>
+              </div>
+              <div class="score-badge score-high">92</div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">$68,400</div>
+                <div class="leaderboard-stat-label">Deposits</div>
+              </div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">42%</div>
+                <div class="leaderboard-stat-label">Conv</div>
+              </div>
+            </div>
+            <div class="leaderboard-row">
+              <div class="leaderboard-rank rank-2">2</div>
+              <div class="leaderboard-agent">
+                <div class="leaderboard-agent-name">Tom&aacute;s Rivera</div>
+                <div class="leaderboard-agent-team">Team Beta</div>
+              </div>
+              <div class="score-badge score-high">87</div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">$54,200</div>
+                <div class="leaderboard-stat-label">Deposits</div>
+              </div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">38%</div>
+                <div class="leaderboard-stat-label">Conv</div>
+              </div>
+            </div>
+            <div class="leaderboard-row">
+              <div class="leaderboard-rank rank-3">3</div>
+              <div class="leaderboard-agent">
+                <div class="leaderboard-agent-name">Liam O'Brien</div>
+                <div class="leaderboard-agent-team">Team Alpha</div>
+              </div>
+              <div class="score-badge score-mid">81</div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">$47,800</div>
+                <div class="leaderboard-stat-label">Deposits</div>
+              </div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">35%</div>
+                <div class="leaderboard-stat-label">Conv</div>
+              </div>
+            </div>
+            <div class="leaderboard-row">
+              <div class="leaderboard-rank rank-default">4</div>
+              <div class="leaderboard-agent">
+                <div class="leaderboard-agent-name">Aisha Hassan</div>
+                <div class="leaderboard-agent-team">Team Gamma</div>
+              </div>
+              <div class="score-badge score-mid">78</div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">$41,600</div>
+                <div class="leaderboard-stat-label">Deposits</div>
+              </div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">31%</div>
+                <div class="leaderboard-stat-label">Conv</div>
+              </div>
+            </div>
+            <div class="leaderboard-row">
+              <div class="leaderboard-rank rank-default">5</div>
+              <div class="leaderboard-agent">
+                <div class="leaderboard-agent-name">Daniel Larsson</div>
+                <div class="leaderboard-agent-team">Team Alpha</div>
+              </div>
+              <div class="score-badge score-mid">74</div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">$38,900</div>
+                <div class="leaderboard-stat-label">Deposits</div>
+              </div>
+              <div class="leaderboard-stat">
+                <div class="leaderboard-stat-value">29%</div>
+                <div class="leaderboard-stat-label">Conv</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Comparison -->
+        <div class="analytics-card">
+          <div class="analytics-card-header">
+            <span class="analytics-card-title">Team Performance</span>
+          </div>
+          <div class="analytics-card-body">
+            <!-- Team Alpha -->
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Team Alpha</div>
+                <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--green);">$187,400</div>
+              </div>
+              <div style="display: flex; gap: 16px; font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+                <span>Agents: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">12</span></span>
+                <span>Clients: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">1,420</span></span>
+                <span>Conv: <span style="font-family: var(--font-mono); color: var(--green); font-weight: 600;">22.4%</span></span>
+              </div>
+              <div style="height: 6px; background: rgba(42,47,46,0.5); border-radius: 3px; overflow: hidden;">
+                <div style="width: 62%; height: 100%; background: var(--green-300); border-radius: 3px;"></div>
+              </div>
+            </div>
+            <!-- Team Beta -->
+            <div style="margin-bottom: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Team Beta</div>
+                <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--green);">$168,200</div>
+              </div>
+              <div style="display: flex; gap: 16px; font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+                <span>Agents: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">10</span></span>
+                <span>Clients: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">1,312</span></span>
+                <span>Conv: <span style="font-family: var(--font-mono); color: var(--gold); font-weight: 600;">18.7%</span></span>
+              </div>
+              <div style="height: 6px; background: rgba(42,47,46,0.5); border-radius: 3px; overflow: hidden;">
+                <div style="width: 55%; height: 100%; background: var(--gold); border-radius: 3px;"></div>
+              </div>
+            </div>
+            <!-- Team Gamma -->
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">Team Gamma</div>
+                <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--green);">$131,640</div>
+              </div>
+              <div style="display: flex; gap: 16px; font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+                <span>Agents: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">8</span></span>
+                <span>Clients: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">1,486</span></span>
+                <span>Conv: <span style="font-family: var(--font-mono); color: var(--text-secondary); font-weight: 600;">14.2%</span></span>
+              </div>
+              <div style="height: 6px; background: rgba(42,47,46,0.5); border-radius: 3px; overflow: hidden;">
+                <div style="width: 43%; height: 100%; background: var(--wine-300); border-radius: 3px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

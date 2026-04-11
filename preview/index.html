@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBO Invest — Platform Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 0; }
+  * { scrollbar-width: none; }
+
+  body {
+    background: #E8EBE9;
+    color: #1A1F1E;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 960px; margin: 0 auto; padding: 64px 32px 48px; }
+
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: #6B7370;
+    text-decoration: none; margin-bottom: 32px; transition: color 0.15s;
+  }
+  .back-link:hover { color: #245E4A; }
+
+  .header { margin-bottom: 48px; }
+  .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; color: #1A3C34; margin-bottom: 4px; }
+  .subtitle { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #6B7370; margin-bottom: 20px; }
+  .desc { font-size: 14px; color: #4A524E; line-height: 1.7; max-width: 560px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 48px; }
+
+  .card {
+    background: #F4F6F4;
+    border: 1px solid #D8DCD9;
+    border-radius: 4px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover { border-color: #245E4A; background: #F8FAF8; }
+
+  .card-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #A8ADA9;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .card-title { font-size: 15px; font-weight: 700; color: #1A3C34; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: #6B7370; line-height: 1.5; flex: 1; }
+
+  .card-theme {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 3px 7px;
+    border-radius: 2px;
+    margin-top: 12px;
+    width: fit-content;
+  }
+
+  .theme-tr { background: #171B1A; color: #8A9490; }
+  .theme-crm { background: #0D0F0E; color: #C9A84C; }
+  .theme-light { background: #FCFDFC; color: #245E4A; border: 1px solid #D8DCD9; }
+  .theme-oriel { background: #171B1A; color: #C9A84C; }
+
+  .footer {
+    border-top: 1px solid #D8DCD9;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text { font-size: 11px; color: #A8ADA9; }
+  .footer-text a { color: #6B7370; text-decoration: none; }
+  .footer-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #A8ADA9;
+    background: #F4F6F4;
+    border: 1px solid #D8DCD9;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a href="../" class="back-link">&larr; Back to Proposal</a>
+
+  <div class="header">
+    <div class="logo">PBO Invest</div>
+    <div class="subtitle">Platform Preview</div>
+    <p class="desc">Interactive mockups for the complete PBO Invest platform rebuild. 9 screens across the Traders Room, CRM, public website, Pragma handbooks, and Oriel AI.</p>
+  </div>
+
+  <div class="grid">
+    <a href="mockup-01-dashboard.html" class="card">
+      <div class="card-number">01</div>
+      <div class="card-title">Dashboard</div>
+      <div class="card-desc">Traders Room home. Portfolio balance, trading accounts, market overview, economic calendar.</div>
+      <span class="card-theme theme-tr">Traders Room</span>
+    </a>
+
+    <a href="mockup-02-terminal.html" class="card">
+      <div class="card-number">02</div>
+      <div class="card-title">Trading Terminal</div>
+      <div class="card-desc">Full-screen charting, order panel, open positions. Candlesticks, bid/ask, live price feed.</div>
+      <span class="card-theme theme-tr">Traders Room</span>
+    </a>
+
+    <a href="mockup-03-crm-client.html" class="card">
+      <div class="card-number">03</div>
+      <div class="card-title">Client Detail + Timeline</div>
+      <div class="card-desc">Unified client timeline. Every deposit, trade, call, email, and note in one place.</div>
+      <span class="card-theme theme-crm">CRM</span>
+    </a>
+
+    <a href="mockup-04-analytics.html" class="card">
+      <div class="card-number">04</div>
+      <div class="card-title">Analytics Dashboard</div>
+      <div class="card-desc">Revenue charts, conversion funnel, agent leaderboard, team comparison. Super Admin view.</div>
+      <span class="card-theme theme-crm">CRM</span>
+    </a>
+
+    <a href="mockup-05-withdrawal.html" class="card">
+      <div class="card-number">05</div>
+      <div class="card-title">Withdrawal + Risk Score</div>
+      <div class="card-desc">Automated risk scoring. 6-factor breakdown, client context, approve or reject with reason.</div>
+      <span class="card-theme theme-crm">CRM</span>
+    </a>
+
+    <a href="mockup-06-call.html" class="card">
+      <div class="card-number">06</div>
+      <div class="card-title">Active Call Interface</div>
+      <div class="card-desc">WebRTC softphone. Call controls, client context, post-call form, listen/whisper/barge monitoring.</div>
+      <span class="card-theme theme-crm">CRM</span>
+    </a>
+
+    <a href="mockup-07-website.html" class="card">
+      <div class="card-number">07</div>
+      <div class="card-title">Website Hero</div>
+      <div class="card-desc">pboinvest.com public-facing homepage. Platform preview, account tiers, trust signals.</div>
+      <span class="card-theme theme-light">Website</span>
+    </a>
+
+    <a href="mockup-08-handbook.html" class="card">
+      <div class="card-number">08</div>
+      <div class="card-title">Pragma Handbooks</div>
+      <div class="card-desc">getpbo.com landing. Finance handbook products, Stripe checkout, cross-sell to PBO Invest.</div>
+      <span class="card-theme theme-light">Handbook</span>
+    </a>
+
+    <a href="mockup-09-oriel.html" class="card">
+      <div class="card-number">09</div>
+      <div class="card-title">Oriel AI</div>
+      <div class="card-desc">Coming soon page with waitlist, subscription tiers, feature preview. Gold accent treatment.</div>
+      <span class="card-theme theme-oriel">Oriel AI</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    <span class="footer-text">Prepared for PBO Invest by <a href="#">The Brick Dev Studios</a></span>
+    <span class="footer-badge">Confidential Preview</span>
+  </div>
+</div>
+</body>
+</html>

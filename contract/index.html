@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PBO Invest — Project Agreement</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="contract.css">
+</head>
+
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">PBO Invest</div>
+    <div class="nav-right">
+      <span class="nav-label">Project Agreement</span>
+      <a href="../" class="nav-link">Back to Proposal</a>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <div class="contract-header">
+      <h1 class="contract-title">Project Agreement</h1>
+      <div class="contract-meta">
+        <div class="contract-meta-item">
+          <span class="contract-meta-label">Developer</span>
+          <span class="contract-meta-value">The Brick Dev Studios</span>
+        </div>
+        <div class="contract-meta-item">
+          <span class="contract-meta-label">Client</span>
+          <span class="contract-meta-value">PBO Invest</span>
+        </div>
+        <div class="contract-meta-item">
+          <span class="contract-meta-label">Date</span>
+          <span class="contract-meta-value">March 2026</span>
+        </div>
+        <div class="contract-meta-item">
+          <span class="contract-meta-label">Project</span>
+          <span class="contract-meta-value">Full Platform Rebuild</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clause 1: Scope -->
+    <div class="clause">
+      <div class="clause-number">Clause 1</div>
+      <div class="clause-title">Scope of Work</div>
+      <p>The Developer agrees to design, build, and deliver the PBO Invest platform as described in the accompanying
+        proposal document. The scope includes the following components:</p>
+      <ul class="clause-list">
+        <li><strong>Traders Room</strong> (client-facing trading portal) with dashboard, trading terminal, deposits via
+          Stripe and cryptocurrency, withdrawal requests, account management, KYC verification, messaging, and
+          notifications</li>
+        <li><strong>CRM and Admin Panel</strong> with client management, trade editing with audit trail, deposit and
+          withdrawal workflows, VoIP calling, email templates, task scheduling, analytics suite, compliance logging, and
+          role-based access for Super Admin, Team Leader, and Agent</li>
+        <li><strong>Public Website</strong> at pboinvest.com with marketing pages, account type information, legal
+          documents, registration, and handbook sales integration</li>
+        <li><strong>Pragma Business Outlook Website</strong> at getpbo.com for digital handbook sales with Stripe
+          checkout and digital delivery</li>
+        <li><strong>Oriel AI</strong> pre-launch page within the Traders Room including subscription tier setup,
+          waitlist collection, and Stripe recurring billing configuration</li>
+        <li><strong>Mobile Applications</strong> for Android (Google Play) and iOS (App Store)</li>
+        <li><strong>Desktop Applications</strong> for Windows and macOS</li>
+        <li><strong>US LLC Formation</strong> for Pragma Business Outlook LLC in Wyoming via Northwest Registered Agent
+        </li>
+        <li><strong>Data Migration</strong> from the existing PHP/MySQL platform to the new PostgreSQL database</li>
+        <li><strong>Infrastructure Setup</strong> including server deployment, containerised architecture, Cloudflare
+          DNS and CDN, SSL certificates, and automated backups</li>
+      </ul>
+      <p>Detailed feature specifications for each component are documented in the accompanying proposal.</p>
+    </div>
+
+    <!-- Clause 2: Technology -->
+    <div class="clause">
+      <div class="clause-number">Clause 2</div>
+      <div class="clause-title">Technology Stack</div>
+      <p>The platform will be built using the following technologies, all of which have been agreed upon prior to this
+        contract:</p>
+      <ul class="clause-list">
+        <li>Frontend: React + Vite with custom CSS (no framework dependencies)</li>
+        <li>Backend: Node.js with Express.js</li>
+        <li>Database: PostgreSQL (self-hosted)</li>
+        <li>Real-time: WebSocket via Socket.io</li>
+        <li>Hosting: Self-hosted on a dedicated VPS with containerised deployment</li>
+        <li>Payments: Stripe (card) + custom crypto integration (BTC, ETH, USDT ERC-20)</li>
+        <li>Email: Resend API (transactional) + Zoho Mail (business)</li>
+        <li>VoIP: Telnyx (primary) with Plivo (backup)</li>
+        <li>Storage: Cloudflare R2</li>
+        <li>Market Data: Twelve Data API + TradingView Lightweight Charts</li>
+      </ul>
+    </div>
+
+    <!-- Clause 3: Development Fee -->
+    <div class="clause">
+      <div class="clause-number">Clause 3</div>
+      <div class="clause-title">Development Fee</div>
+      <p>The total development fee for the scope described in Clause 1 is <strong>$40,840 USD</strong>. This is a fixed
+        price and includes all development work, LLC formation costs, domain registration, app store accounts, and code
+        signing certificates.</p>
+      <p>The development fee is payable in four instalments tied to project milestones:</p>
+
+      <table class="payment-table">
+        <thead>
+          <tr>
+            <th>Milestone</th>
+            <th>Trigger</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Project Kickoff</strong></td>
+            <td>Upon signing this agreement</td>
+            <td>$12,840</td>
+          </tr>
+          <tr>
+            <td><strong>Milestone 2</strong></td>
+            <td>Website and Traders Room core delivered and functional</td>
+            <td>$10,000</td>
+          </tr>
+          <tr>
+            <td><strong>Milestone 3</strong></td>
+            <td>CRM core with deposits and withdrawals delivered and functional</td>
+            <td>$10,000</td>
+          </tr>
+          <tr>
+            <td><strong>Platform Launch</strong></td>
+            <td>Full platform delivered, tested, and handed over</td>
+            <td>$8,000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2"><strong>Total Development Fee</strong></td>
+            <td>$40,840</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <p>Each milestone payment is due within 7 business days of the Developer notifying the Client that the milestone
+        deliverables are ready for review. The Client has 5 business days to review and confirm, or to raise specific
+        issues that must be resolved before payment is released.</p>
+    </div>
+
+    <!-- Clause 4: Operations Fee -->
+    <div class="clause">
+      <div class="clause-number">Clause 4</div>
+      <div class="clause-title">Monthly Operations Fee</div>
+      <p>Upon platform launch, the Client will pay a monthly operations fee of <strong>$950 USD</strong>. This fee
+        covers all infrastructure and third-party service costs required to keep the platform running:</p>
+      <ul class="clause-list">
+        <li>VPS server hosting</li>
+        <li>Market data API subscription (Twelve Data)</li>
+        <li>Transactional email service (Resend)</li>
+        <li>Business email hosting (Zoho Mail, 5 mailboxes across 2 domains)</li>
+        <li>VoIP service including local phone numbers, calling minutes, and call recording (Telnyx)</li>
+        <li>Cloud file storage (Cloudflare R2)</li>
+        <li>CDN, DNS, and DDoS protection (Cloudflare)</li>
+        <li>Server monitoring, SSL certificates, and automated backups</li>
+      </ul>
+      <p>The operations fee does not begin until the platform is live and handed over to the Client. No operations fees
+        are charged during the development phase.</p>
+    </div>
+
+    <!-- Clause 5: Retainer -->
+    <div class="clause">
+      <div class="clause-number">Clause 5</div>
+      <div class="clause-title">Monthly Development Retainer</div>
+      <p>Upon platform launch, the Client will pay a monthly development retainer of <strong>$1,500 USD</strong>. This
+        retainer covers ongoing platform maintenance and development:</p>
+      <ul class="clause-list">
+        <li>Priority bug fixes (24-hour response for critical issues)</li>
+        <li>Security patches and server management</li>
+        <li>Performance monitoring and tuning</li>
+        <li>Monthly platform health reports</li>
+        <li>Minor feature updates and improvements</li>
+        <li>New feature development (approximately 20 hours per month)</li>
+        <li>Priority support with direct access to the Developer</li>
+      </ul>
+      <p>The retainer is subject to the following terms:</p>
+      <ul class="clause-list">
+        <li><strong>Minimum commitment:</strong> 12 months from platform launch</li>
+        <li><strong>Renewal:</strong> Auto-renews annually after the initial 12-month period</li>
+        <li><strong>Cancellation:</strong> 60-day written notice required to cancel after the minimum period</li>
+        <li><strong>Hours:</strong> Development hours do not roll over between months</li>
+        <li><strong>Major additions:</strong> Features that exceed the monthly allocation are quoted separately at a
+          preferential retainer-client rate</li>
+      </ul>
+      <p>The retainer does not begin until the platform is live and handed over. No retainer fees are charged during the
+        development phase.</p>
+    </div>
+
+    <!-- Clause 6: Total Monthly -->
+    <div class="clause">
+      <div class="clause-number">Clause 6</div>
+      <div class="clause-title">Total Monthly Commitment</div>
+      <p>The Client's total monthly commitment after platform launch is <strong>$2,450 USD</strong> ($950 operations +
+        $1,500 retainer). Both fees are invoiced monthly and due within 7 business days of invoice date.</p>
+    </div>
+
+    <!-- Clause 7: Timeline -->
+    <div class="clause">
+      <div class="clause-number">Clause 7</div>
+      <div class="clause-title">Timeline</div>
+      <p>The estimated timeline for delivery is <strong>4 to 6 months from the date of the first payment</strong>. This
+        estimate is based on the current state of the specification documents and assumes reasonable availability from
+        the Client for feedback, content, and approvals.</p>
+      <p>The Developer will provide regular progress updates. Delays caused by the Client (including late payments,
+        delayed feedback, or scope changes) may extend the timeline and will not be considered a breach of this
+        agreement.</p>
+    </div>
+
+    <!-- Clause 8: Ownership -->
+    <div class="clause">
+      <div class="clause-number">Clause 8</div>
+      <div class="clause-title">Intellectual Property and Ownership</div>
+      <p>Upon receipt of the final milestone payment, full ownership of all custom code, designs, and platform assets
+        created under this agreement transfers to the Client. This includes the React frontend, Express.js API, database
+        schema, and all custom components.</p>
+      <p>This does not include ownership of third-party libraries, open-source dependencies, or external service
+        accounts (Stripe, Telnyx, Resend, etc.), which remain subject to their own licence terms. The Developer retains
+        the right to use general techniques, patterns, and non-proprietary knowledge gained during the project in future
+        work.</p>
+    </div>
+
+    <!-- Clause 9: Confidentiality -->
+    <div class="clause">
+      <div class="clause-number">Clause 9</div>
+      <div class="clause-title">Confidentiality</div>
+      <p>Both parties agree to keep confidential any proprietary information shared during this engagement. This
+        includes but is not limited to business strategies, client data, financial information, internal processes, and
+        technical architecture. This obligation survives the termination of this agreement.</p>
+    </div>
+
+    <!-- Clause 10: Client Responsibilities -->
+    <div class="clause">
+      <div class="clause-number">Clause 10</div>
+      <div class="clause-title">Client Responsibilities</div>
+      <p>The Client agrees to:</p>
+      <ul class="clause-list">
+        <li>Provide timely feedback on deliverables within 5 business days of notification</li>
+        <li>Supply all required content, branding assets, legal text, and business documentation</li>
+        <li>Provide access to the existing platform, database, and any third-party accounts needed for migration</li>
+        <li>Provide identity documents required for LLC formation when requested</li>
+        <li>Make milestone payments within 7 business days of milestone completion</li>
+        <li>Designate a single point of contact for project communication</li>
+      </ul>
+    </div>
+
+    <!-- Clause 11: Scope Changes -->
+    <div class="clause">
+      <div class="clause-number">Clause 11</div>
+      <div class="clause-title">Scope Changes</div>
+      <p>Any changes to the scope described in Clause 1 that are requested by the Client after this agreement is signed
+        will be discussed and quoted separately. No additional work will be performed without written agreement on scope
+        and cost. Minor adjustments and refinements that fall within the spirit of the original scope are included at no
+        extra charge.</p>
+    </div>
+
+    <!-- Clause 12: Termination -->
+    <div class="clause">
+      <div class="clause-number">Clause 12</div>
+      <div class="clause-title">Termination</div>
+      <p><strong>During development:</strong> Either party may terminate this agreement with 14 days written notice. If
+        the Client terminates, payments made for completed milestones are non-refundable. The Developer will deliver all
+        work completed up to the point of termination.</p>
+      <p><strong>After launch:</strong> The retainer is subject to a 12-month minimum commitment. After the minimum
+        period, either party may cancel with 60 days written notice. The operations fee continues for as long as the
+        Developer manages the platform infrastructure. If the Client chooses to manage their own infrastructure, the
+        Developer will assist with the transition at the retainer rate.</p>
+    </div>
+
+    <!-- Clause 13: Dispute Resolution -->
+    <div class="clause">
+      <div class="clause-number">Clause 13</div>
+      <div class="clause-title">Dispute Resolution</div>
+      <p>In the event of a dispute, both parties agree to attempt resolution through good-faith negotiation before
+        pursuing any other remedies. If negotiation does not resolve the dispute within 30 days, both parties agree to
+        pursue mediation before any formal legal proceedings.</p>
+    </div>
+
+    <!-- Clause 14: Acceptance -->
+    <div class="clause">
+      <div class="clause-number">Clause 14</div>
+      <div class="clause-title">Acceptance</div>
+      <p>By signing below, both parties agree to the terms described in this agreement and the accompanying proposal
+        document. This agreement takes effect on the date of the last signature below.</p>
+
+      <div class="signature-grid">
+        <div class="signature-block">
+          <div class="signature-block-label">Developer</div>
+          <div class="signature-field">
+            Name
+            <div class="signature-line"></div>
+          </div>
+          <div class="signature-field">
+            Signature
+            <div class="signature-line"></div>
+          </div>
+          <div class="signature-field">
+            Date
+            <div class="signature-line"></div>
+          </div>
+          <div style="font-size: 12px; color: var(--text-light); margin-top: 8px;">The Brick Dev Studios</div>
+        </div>
+
+        <div class="signature-block">
+          <div class="signature-block-label">Client</div>
+          <div class="signature-field">
+            Name
+            <div class="signature-line"></div>
+          </div>
+          <div class="signature-field">
+            Signature
+            <div class="signature-line"></div>
+          </div>
+          <div class="signature-field">
+            Date
+            <div class="signature-line"></div>
+          </div>
+          <div style="font-size: 12px; color: var(--text-light); margin-top: 8px;">PBO Invest</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>PBO Invest Project Agreement / March 2026</span>
+      <span class="footer-badge">Confidential</span>
+    </div>
+
+  </div>
+</body>
+
+</html>

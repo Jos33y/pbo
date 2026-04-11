@@ -1,0 +1,186 @@
+/* PBO Invest — Layout
+   Sidebar, topbar, breadcrumb, grid systems, structural containers */
+
+/* ===================== PAGE LAYOUT ===================== */
+.layout { display: flex; min-height: 100vh; }
+.main { flex: 1; margin-left: 220px; }
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 220px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.theme-tr .sidebar { background: var(--tr-bg-secondary); }
+.theme-crm .sidebar { background: var(--crm-bg-secondary); }
+
+.sidebar-logo {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+.logo-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+}
+
+.logo-sub-tr { color: var(--text-muted); }
+.logo-sub-crm { color: var(--gold); }
+
+/* Nav */
+.sidebar-nav { padding: 16px 0; flex: 1; overflow-y: auto; }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  padding: 12px 20px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.nav-item:hover { color: var(--text-primary); }
+.theme-tr .nav-item:hover { background: var(--bg-hover); }
+.theme-crm .nav-item:hover { background: var(--crm-bg-hover); }
+
+.nav-item.active { color: var(--text-primary); border-left-color: var(--gold); }
+.theme-tr .nav-item.active { background: var(--bg-hover); }
+.theme-crm .nav-item.active { background: var(--crm-bg-hover); }
+
+.nav-item i { width: 16px; text-align: center; font-size: 15px; flex-shrink: 0; }
+.nav-item-gold { color: var(--gold) !important; }
+
+.nav-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.nav-badge-red {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--red-dim);
+  color: var(--red);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-user { display: flex; align-items: center; gap: 10px; }
+
+.sidebar-user-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sidebar-user-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.sidebar-user-sub { font-size: 11px; color: var(--text-muted); }
+
+/* ===================== TOP BAR ===================== */
+.topbar {
+  height: 56px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky; top: 0; z-index: 5;
+}
+
+.theme-tr .topbar { background: var(--tr-bg-secondary); }
+.theme-crm .topbar { background: var(--crm-bg-secondary); }
+
+.topbar-greeting { font-size: 14px; color: var(--text-secondary); }
+.topbar-greeting strong { color: var(--text-primary); font-weight: 600; }
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ===================== BREADCRUMB ===================== */
+.breadcrumb-bar {
+  height: 44px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 32px; gap: 8px;
+  font-size: 12px;
+  position: sticky; top: 0; z-index: 5;
+}
+
+.theme-tr .breadcrumb-bar { background: var(--tr-bg-secondary); }
+.theme-crm .breadcrumb-bar { background: var(--crm-bg-secondary); }
+
+.breadcrumb-link { color: var(--text-muted); cursor: pointer; }
+.breadcrumb-link:hover { color: var(--text-secondary); }
+.breadcrumb-sep { color: var(--text-muted); }
+.breadcrumb-current { color: var(--text-primary); font-weight: 500; }
+.breadcrumb-actions { margin-left: auto; display: flex; gap: 6px; }
+
+/* ===================== CONTENT ===================== */
+.content { padding: 28px 32px; }
+
+/* ===================== GRIDS ===================== */
+.grid-2col { display: grid; grid-template-columns: 1fr 320px; gap: 24px; }
+.right-panel { display: flex; flex-direction: column; gap: 24px; }
+
+/* ===================== SECTIONS ===================== */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 600;
+  color: var(--text-primary);
+}
+
+.section-action {
+  font-size: 12px; color: var(--text-muted);
+  cursor: pointer;
+}
+
+.section-action:hover { color: var(--text-secondary); }
